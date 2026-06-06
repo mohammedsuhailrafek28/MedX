@@ -1,9 +1,9 @@
-# MedX Landing
+# MedX Landing MVP
 
-The landing structure will explain MedX as a platform foundation for privacy-preserving healthcare AI collaboration.
+The landing README describes the product narrative now implemented as the Next.js `/` route.
 
 Planned first-viewport message:
 
-MedX is an AI operating system concept for hospitals and researchers that coordinates privacy-preserving model development around a research engine such as FedMed.
+MedX is an AI operating system concept for hospitals and researchers that coordinates privacy-preserving model development around FedMed research evidence.
 
 This is product-positioning structure only. It does not claim production deployment, regulatory compliance, or clinical validation.

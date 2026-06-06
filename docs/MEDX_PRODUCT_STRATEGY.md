@@ -2,65 +2,76 @@
 
 ## 1. What MedX Is
 
-MedX is a product vision and platform foundation for a Privacy-Preserving Healthcare AI Operating System. It is designed to coordinate hospitals, researchers, model evidence, and privacy-preserving AI workflows through a modular dashboard architecture.
+MedX is a product vision and platform foundation for a Privacy-Preserving Healthcare AI Operating System. It is designed to coordinate hospitals, researchers, evidence artifacts, compliance gaps, and privacy-preserving AI workflows through a product dashboard.
 
 ## 2. How FedMed Fits Inside MedX
 
-FedMed remains the research-grade federated learning system. MedX treats FedMed as a research engine that can provide experiment execution, federated learning methods, benchmark evidence, and model analysis artifacts through a future integration layer.
+FedMed is the separate research-grade federated healthcare AI engine. MedX treats FedMed as a research module and evidence source. FedMed produces benchmarks, reports, calibration notes, and readiness analysis; MedX reads those exported artifacts through an integration boundary and presents them in a product context.
+
+MedX does not copy FedMed code or become the training engine.
 
 ## 3. Target Users
 
-- Hospitals that want to participate in privacy-preserving model research without centralizing patient data
-- Researchers who need federated experiment evidence and model analysis
-- Platform administrators who coordinate organizations, integrations, and governance workflows
+- Hospital teams evaluating participation in privacy-preserving AI research
+- Researchers reviewing federated learning evidence and limitations
+- Admins coordinating platform configuration, governance, and artifact review
+- Product stakeholders translating research evidence into a platform roadmap
 
 ## 4. Core Value Proposition
 
-MedX aims to provide a product layer for privacy-preserving healthcare AI collaboration: role-aware dashboards, evidence visibility, research engine integration, and governance-oriented workflows around federated learning.
+MedX turns federated healthcare AI research evidence into a product operating layer. It makes benchmark artifacts, model limitations, role-specific workflows, and compliance gaps visible without overstating clinical or regulatory readiness.
 
 ## 5. System Modules
 
-- Product landing and education
-- Mission dashboard
-- Organization and hospital workspace
-- Research study workspace
-- FedMed integration adapter
-- Evidence and benchmark summary module
-- Role and permission model
-- Audit readiness module
-- Compliance readiness documentation module
+- Landing page
+- Product dashboard
+- Admin view
+- Hospital view
+- Researcher view
+- Compliance view
+- FedMed Results Viewer
+- Compliance Gap Tracker
+- Research Artifact Explorer
+- Design system
+- FedMed artifact integration layer
 
 ## 6. What Is Implemented Now
 
-- Repository scaffold
-- Product documentation
-- Role and permission definitions
-- Module catalog
-- Placeholder FedMed integration boundary
-- Strategy and roadmap documents
+- Next.js landing page
+- Next.js dashboard skeleton
+- FedMed results viewer structure
+- Compliance gap tracker structure
+- Research artifact explorer structure
+- Tailwind healthcare AI design tokens
+- Role, module, compliance, artifact, and integration contracts
+- Tests for role permissions, compliance gaps, and FedMed artifact loading
 
 ## 7. What Remains Research-Only
 
 Federated training, ChestMNIST benchmarking, FedAvg, FedProx, differential privacy accounting, Grad-CAM, calibration analysis, and research reports remain in FedMed.
 
+MedX displays or indexes exported evidence from those research workflows but does not execute the research engine directly in the MVP.
+
 ## 8. What Is Not Production-Ready
 
-MedX is not production-ready. It does not provide hardened authentication, regulated audit trails, clinical safety workflows, validated deployment infrastructure, hospital EHR integration, or production monitoring.
+MedX is not production-ready. It does not provide hardened authentication, regulated audit trails, clinical safety workflows, validated deployment infrastructure, hospital EHR integration, production monitoring, or compliance-certified controls.
 
 ## 9. Competition Pitch
 
-MedX differentiates itself by positioning federated healthcare AI research evidence as a first-class product surface. The pitch is not merely model training; it is a platform direction for hospitals and researchers to coordinate privacy-preserving AI studies with transparent evidence, governance context, and modular integration boundaries.
+Most AI demos focus on a model or a single dashboard. MedX positions evidence, governance, and privacy-preserving collaboration as the product surface. FedMed proves the technical research direction; MedX packages that evidence into a platform story for hospitals, researchers, and administrators.
 
 ## 10. Future Roadmap
 
-1. Build a real web dashboard around the module architecture.
-2. Define a stable FedMed API or job-runner interface.
-3. Add organization onboarding and role-based authentication.
-4. Add evidence artifact ingestion from FedMed benchmark outputs.
-5. Add audit logging and governance workflows.
-6. Add deployment architecture for isolated hospital nodes.
-7. Validate security, privacy, and clinical workflow assumptions with experts.
-8. Pursue compliance and clinical validation only after formal review and implementation.
+1. Convert static screens into a working web app.
+2. Add real FedMed artifact ingestion.
+3. Build role-aware dashboard routes.
+4. Add results viewer charts and report previews.
+5. Add compliance gap tracker workflows.
+6. Add artifact explorer indexing and search.
+7. Add authentication and organization workspaces.
+8. Define audit logging and security requirements.
+9. Validate compliance assumptions with qualified experts.
+10. Pursue clinical validation only through a formal expert-reviewed protocol.
 
 ## Explicit Claim Boundaries
 

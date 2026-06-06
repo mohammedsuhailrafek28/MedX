@@ -22,3 +22,11 @@ def test_hospital_and_researcher_are_separated():
     assert researcher.research_workspace
     assert researcher.fedmed_jobs
     assert not researcher.hospital_workspace
+
+
+def test_all_roles_can_read_dashboard_evidence():
+    for role in Role:
+        permissions = permissions_for(role)
+
+        assert permissions.dashboard
+        assert permissions.evidence_read

@@ -1,20 +1,18 @@
-# MedX Dashboard
+# MedX Dashboard MVP
 
-The dashboard is planned as a role-aware operating surface for healthcare AI collaboration.
+The dashboard README describes the product surface now implemented as Next.js routes under `app/dashboard`.
 
 ## Roles
 
-- Admin: organization settings, audit views, integration controls, dashboard access
-- Hospital: hospital workspace, local data workflow status, participation controls
-- Researcher: study metrics, model evidence, experiment summaries
+- Admin: organization settings, integration controls, governance queue
+- Hospital: participation workspace, data-boundary status, readiness checklist
+- Researcher: benchmark evidence, model limitations, artifact traceability
 
 ## Planned Sections
 
-- Evidence overview
-- Federated study workspace
-- Hospital participation status
-- Model analysis
-- Compliance readiness checklist
-- Integration settings
+- FedMed Results Viewer
+- Compliance Gap Tracker
+- Research Artifact Explorer
+- Admin, hospital, researcher, and compliance views
 
-This directory is a product architecture placeholder. It does not contain clinical workflow software.
+This directory does not contain clinical workflow software and does not claim production readiness.

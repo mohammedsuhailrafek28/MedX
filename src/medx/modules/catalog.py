@@ -12,10 +12,13 @@ class ModuleDefinition:
 
 
 MODULES: tuple[ModuleDefinition, ...] = (
-    ModuleDefinition("landing", "Product Landing", "product", "planned"),
-    ModuleDefinition("dashboard", "Mission Dashboard", "product", "planned"),
+    ModuleDefinition("landing", "Product Landing", "product", "mvp"),
+    ModuleDefinition("dashboard", "Mission Dashboard", "product", "mvp"),
     ModuleDefinition("identity", "Role and Access Model", "platform", "foundation"),
     ModuleDefinition("fedmed", "FedMed Research Integration", "research", "placeholder"),
-    ModuleDefinition("evidence", "Evidence Dashboard", "research", "planned"),
+    ModuleDefinition("results", "FedMed Results Viewer", "research", "mvp"),
+    ModuleDefinition("compliance", "Compliance Gap Tracker", "governance", "mvp"),
+    ModuleDefinition("artifacts", "Research Artifact Explorer", "research", "mvp"),
+    ModuleDefinition("design", "Healthcare AI Design System", "product", "foundation"),
     ModuleDefinition("audit", "Audit Readiness", "governance", "planned"),
 )

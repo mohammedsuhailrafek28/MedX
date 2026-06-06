@@ -1,24 +1,43 @@
 # MedX Roadmap
 
-## Foundation
+## Completed Foundation
 
-- Define product architecture and module boundaries
-- Establish role model for hospital, researcher, and admin users
-- Define FedMed as an external research engine integration
+- Separate MedX repository initialized
+- Product strategy documented
+- Next.js App Router frontend shell added
+- Product landing route added
+- Dashboard skeleton routes added
+- Role model for admin, hospital, and researcher users
+- FedMed artifact integration boundary
+- Compliance gap tracker data model
+- Research artifact explorer data model
+- Tailwind design tokens and MVP UI components
+- Lightweight tests for roles, gaps, and FedMed artifacts
 
-## Platform Prototype
+## MVP Design Phase
 
-- Build landing and dashboard application shells
-- Add artifact ingestion from FedMed experiment outputs
-- Add organization and hospital workspace flows
-- Add evidence views for benchmark summaries and model analysis
+- Expand the frontend shell into interactive product flows
+- Add navigation state and route-level role views
+- Add a real FedMed artifact import flow
+- Display benchmark values from exported FedMed summaries
+- Add artifact explorer filters and report previews
+- Add editable compliance gap tracker state
 
-## Validation Preparation
+## Product Prototype Phase
 
-- Add audit trail design
-- Add compliance readiness workflows
-- Add security review checklist
-- Add clinical validation planning documents
+- Add authentication and role-aware authorization
+- Add organization and hospital workspace models
+- Add artifact storage and indexing
+- Add evidence review workflows
+- Add deployment configuration for a demo environment
+
+## Validation Preparation Phase
+
+- Define security threat model
+- Define audit trail requirements
+- Define HIPAA/GDPR readiness checklist with expert review
+- Define clinical validation protocol with qualified stakeholders
+- Add monitoring and incident-response planning
 
 ## Out of Scope Today
 
@@ -27,3 +46,4 @@
 - Clinical validation claims
 - EHR integration
 - Diagnostic software behavior
+- Copying FedMed training code into MedX

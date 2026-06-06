@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 20% 0%, rgba(112, 224, 202, 0.12), transparent 28rem),
+    radial-gradient(circle at 90% 8%, rgba(128, 183, 255, 0.12), transparent 30rem),
+    #08110f;
+  color: #eef7f4;
+}
+
+::selection {
+  background: rgba(112, 224, 202, 0.3);
+}
+
+@layer components {
+  .surface {
+    @apply rounded-lg border border-borderSoft bg-panel/90 shadow-card backdrop-blur;
+  }
+
+  .surface-soft {
+    @apply rounded-lg border border-borderSoft bg-panelSoft/70;
+  }
+
+  .eyebrow {
+    @apply text-xs font-bold uppercase tracking-normal text-med-mint;
+  }
+}
