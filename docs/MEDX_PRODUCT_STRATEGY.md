@@ -2,7 +2,7 @@
 
 ## 1. What MedX Is
 
-MedX is a product vision and platform foundation for a Privacy-Preserving Healthcare AI Operating System. It is designed to coordinate hospitals, researchers, evidence artifacts, compliance gaps, and privacy-preserving AI workflows through a product dashboard.
+MedX is a product vision and platform foundation for collaborative healthcare AI: a place where institutions can build and improve AI together without sharing patient data. It is designed to coordinate hospitals, researchers, evidence artifacts, compliance gaps, and privacy-preserving AI workflows through a product platform.
 
 ## 2. How FedMed Fits Inside MedX
 
@@ -24,6 +24,12 @@ MedX turns federated healthcare AI research evidence into a product operating la
 ## 5. System Modules
 
 - Landing page
+- Workspaces
+- Model registry
+- Institution collaborations
+- Privacy Center
+- Executive Evidence
+- Research Hub
 - Product dashboard
 - Admin view
 - Hospital view
@@ -39,6 +45,7 @@ MedX turns federated healthcare AI research evidence into a product operating la
 
 - Next.js landing page
 - Next.js dashboard skeleton
+- Product information architecture for workspaces, models, collaborations, privacy, evidence, research, and settings
 - FedMed results viewer structure
 - Compliance gap tracker structure
 - Research artifact explorer structure

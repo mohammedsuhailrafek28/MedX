@@ -2,13 +2,15 @@
 
 MedX is a product-level platform foundation for a Privacy-Preserving Healthcare AI Operating System.
 
-FedMed remains the separate research-grade federated healthcare AI engine. MedX is the product and platform layer around that proof: landing page, dashboard skeleton, results viewer, compliance gap tracker, and research artifact explorer.
+FedMed remains the separate research-grade federated healthcare AI engine. MedX is the product and platform layer around that proof: Mission Control, workspaces, model registry, privacy center, evidence surfaces, explainability demos, monitoring demos, and research artifact explorer.
 
 ## MVP Scope
 
 - Next.js App Router frontend shell
-- Landing page with problem, solution, modules, FedMed proof, honesty section, and call to action
-- Dashboard skeleton for admin, hospital, researcher, and compliance views
+- Product landing page for collaborative healthcare AI
+- Product IA for workspaces, models, collaborations, privacy, evidence, research, and settings
+- Mission Control as the primary operating center
+- Lightweight dashboard access hub for technical and research surfaces
 - FedMed Results Viewer route for exported benchmark artifacts
 - Compliance Gap Tracker route for HIPAA, GDPR, clinical validation, audit trail, and security gaps
 - Research Artifact Explorer route for benchmark reports, calibration analysis, healthcare readiness gap analysis, and development diary
@@ -44,6 +46,8 @@ MedX is not production-ready. MedX is not HIPAA compliant, GDPR compliant, clini
 
 FedMed benchmark results shown in MedX must be presented as research benchmarks, not clinical validation.
 
+See `/claims` for the single source of truth on product, clinical, research, compliance, and demo boundaries.
+
 ## Repository Layout
 
 ```text
@@ -51,6 +55,15 @@ apps/
   dashboard/README.md
   landing/README.md
 app/
+  mission-control/
+  claims/
+  workspaces/
+  models/
+  collaborations/
+  privacy-center/
+  evidence/
+  research/
+  settings/
   dashboard/
     artifacts/
     compliance/
@@ -72,6 +85,25 @@ src/
       catalog.py
     roles.py
 tests/
+```
+
+## Product Routes
+
+```text
+/                         Home
+/mission-control          Primary MedX operating center
+/workspaces               Hospital/research workspaces
+/models                   Model registry
+/collaborations           Institution collaborations
+/privacy-center           Plain-language privacy center
+/evidence                 Executive evidence overview
+/research                 Research Hub powered by FedMed
+/claims                   Claims and boundaries
+/settings                 Platform settings placeholder
+/dashboard                Technical access hub
+/dashboard/fedmed         FedMed benchmark viewer
+/dashboard/artifacts      Research artifact explorer
+/dashboard/artifacts/[slug]
 ```
 
 ## Run Locally
@@ -105,6 +137,12 @@ npm run build
 Screenshots should be captured after each presentation-ready UI milestone.
 
 - Landing: `docs/screenshots/landing.png`
-- Dashboard: `docs/screenshots/dashboard.png`
+- Mission Control: `docs/screenshots/mission-control.png`
+- Hospital Network: `docs/screenshots/hospital-network.png`
+- Privacy Center: `docs/screenshots/privacy-center.png`
+- Model Registry: `docs/screenshots/model-registry.png`
+- Explainability: `docs/screenshots/explainability.png`
+- Monitoring: `docs/screenshots/monitoring.png`
+- Research Hub: `docs/screenshots/research-hub.png`
 - FedMed Evidence: `docs/screenshots/fedmed-evidence.png`
 - Artifact Explorer: `docs/screenshots/artifact-explorer.png`

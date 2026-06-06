@@ -5,6 +5,7 @@ import path from "node:path";
 import { test } from "node:test";
 import {
   buildMethodSummaries,
+  buildArtifactImportStatus,
   buildExecutiveSummary,
   loadArtifactBySlug,
   loadFedMedEvidence,
@@ -214,4 +215,28 @@ test("buildExecutiveSummary returns unavailable fallback without benchmark runs"
   assert.equal(summary.benchmarkCompletion, "Unavailable");
   assert.equal(summary.dpEpsilon, "Unavailable");
   assert.match(summary.readinessStatus, /not production/);
+});
+
+test("buildArtifactImportStatus reports ready partial and missing states", () => {
+  const ready = buildArtifactImportStatus({
+    csvAvailable: true,
+    summaryAvailable: true,
+    reports: [{ filename: "REPORT.md", available: true, lastImported: "2026-06-06T00:00:00.000Z" }]
+  });
+  const partial = buildArtifactImportStatus({
+    csvAvailable: true,
+    summaryAvailable: false,
+    reports: [{ filename: "REPORT.md", available: false, lastImported: null }]
+  });
+  const missing = buildArtifactImportStatus({
+    csvAvailable: false,
+    summaryAvailable: false,
+    reports: []
+  });
+
+  assert.equal(ready.importStatus, "Ready");
+  assert.equal(ready.filesAvailable, 3);
+  assert.equal(partial.importStatus, "Partial");
+  assert.ok(partial.missingArtifacts.includes("chestmnist_large_scale_summary.json"));
+  assert.equal(missing.importStatus, "Missing");
 });

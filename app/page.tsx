@@ -1,72 +1,156 @@
 import Link from "next/link";
 import { Badge } from "@/components/Badge";
-import { ClaimBoundary } from "@/components/ClaimBoundary";
 import { MotionCard } from "@/components/MotionCard";
 import { MotionSection } from "@/components/MotionSection";
-import { productModules } from "@/lib/data";
+import { TopNav } from "@/components/TopNav";
+import { loadFedMedEvidence } from "@/lib/fedmed-artifacts";
+import { hospitalAdminFlow, productModules, researcherFlow, screenshotPlaceholders } from "@/lib/product-platform";
+
+const failureStories = [
+  ["Data lives in silos.", "Every hospital sees a different slice of reality. Progress slows when learning cannot cross institutional boundaries."],
+  ["Hospitals cannot easily collaborate.", "The people who need to work together are separated by privacy, governance, and operational friction."],
+  ["Trust is difficult.", "A model score is not enough. Clinicians and administrators need evidence, limits, and a clear record of how claims were made."],
+  ["AI systems feel like black boxes.", "Without explanation and review, healthcare teams are asked to trust systems they cannot inspect."],
+  ["Evidence is fragmented.", "Reports, charts, limitations, and readiness notes often live away from the product decisions they should inform."],
+  ["Compliance concerns slow adoption.", "Even useful research cannot move forward when privacy, audit, and clinical validation gaps are unclear."]
+];
+
+const howItWorks = [
+  "Institution A",
+  "Institution B",
+  "Institution C",
+  "Collaborative Workspace",
+  "Privacy Layer",
+  "Research Foundation",
+  "Evidence Reports",
+  "Shared Progress"
+];
+
+const futureSteps = [
+  ["Short term", "Collaborative workspaces, evidence generation, and research integration."],
+  ["Medium term", "Institution partnerships, model registries, and privacy-aware AI workflows."],
+  ["Long term", "A platform where healthcare institutions build AI together without centralizing patient data."]
+];
 
 export default function LandingPage() {
+  const evidence = loadFedMedEvidence();
+
   return (
     <main>
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-6 sm:px-8">
-        <Link href="/" className="flex items-center gap-3 text-lg font-black">
-          <span className="grid h-9 w-9 place-items-center rounded-lg bg-med-mint text-night">M</span>
-          MedX
-        </Link>
-        <div className="hidden items-center gap-5 text-sm font-semibold text-white/60 md:flex">
-          <a href="#problem">Problem</a>
-          <a href="#solution">Solution</a>
-          <a href="#proof">FedMed Proof</a>
-          <Link href="/dashboard">Dashboard</Link>
-        </div>
-      </nav>
+      <TopNav />
 
       <MotionSection className="mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:px-8 lg:grid-cols-[1.12fr_0.88fr] lg:items-end lg:py-24">
         <div>
-          <Badge tone="mint">Healthcare AI product platform</Badge>
+          <Badge tone="mint">Collaborative healthcare AI platform</Badge>
           <h1 className="mt-6 max-w-5xl text-5xl font-black leading-[0.95] tracking-normal text-white md:text-7xl">
-            The product operating layer for evidence-first healthcare AI.
+            Build Healthcare AI Together. Without Sharing Patient Data.
           </h1>
           <p className="mt-6 max-w-3xl text-xl leading-8 text-white/70">
-            MedX wraps FedMed research artifacts in a premium platform experience: executive evidence,
-            role-aware dashboards, compliance gaps, and readable reports without inflated medical claims.
+            MedX is a vision for how hospitals, researchers, and healthcare organizations can improve AI together
+            while keeping patient data inside the institutions that protect it.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/dashboard" className="rounded-lg bg-med-mint px-5 py-3 text-sm font-black text-night">
-              Open dashboard
+            <Link href="/mission-control" className="rounded-lg bg-med-mint px-5 py-3 text-sm font-black text-night">
+              Open Mission Control
             </Link>
-            <a href="#honesty" className="rounded-lg border border-white/15 px-5 py-3 text-sm font-black text-white">
-              View claim boundaries
-            </a>
+            <Link href="/research" className="rounded-lg border border-white/15 px-5 py-3 text-sm font-black text-white">
+              Read the science
+            </Link>
           </div>
         </div>
         <MotionCard>
-          <p className="eyebrow">FedMed relationship</p>
-          <h2 className="mt-3 text-3xl font-black tracking-normal">FedMed proves the research. MedX tells the product story.</h2>
+          <p className="eyebrow">Why MedX exists</p>
+          <h2 className="mt-3 text-3xl font-black tracking-normal">
+            Progress in healthcare AI should not require surrendering patient data.
+          </h2>
           <p className="mt-4 leading-7 text-white/70">
-            MedX consumes exported FedMed artifacts through an integration boundary. It does not copy FedMed
-            training code or claim clinical readiness from research benchmarks.
+            Collaboration in healthcare is broken. MedX exists to make shared progress possible without turning
+            privacy, evidence, or trust into afterthoughts.
           </p>
         </MotionCard>
       </MotionSection>
 
-      <section id="problem" className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
-        <p className="eyebrow">Problem</p>
+      <section id="why-healthcare-ai-fails" className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
+        <p className="eyebrow">Why healthcare AI fails</p>
         <h2 className="mt-3 max-w-4xl text-4xl font-black tracking-normal">
-          Healthcare AI evidence is scattered across model code, reports, metrics, and governance caveats.
+          The problem is not only model quality. It is how institutions are forced to work.
         </h2>
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
-          {["Hospitals need privacy-preserving collaboration.", "Researchers need visible evidence and limitations.", "Admins need gap tracking before claims."].map((text) => (
-            <MotionCard key={text}>
-              <p className="text-lg font-bold">{text}</p>
+        <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          {failureStories.map(([title, description]) => (
+            <MotionCard key={title}>
+              <h3 className="text-xl font-black">{title}</h3>
+              <p className="mt-3 text-sm leading-6 text-white/65">{description}</p>
             </MotionCard>
           ))}
         </div>
       </section>
 
-      <section id="solution" className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
-        <p className="eyebrow">Solution</p>
-        <div className="grid gap-4 md:grid-cols-4">
+      <section id="why-medx-exists" className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
+        <div className="surface-soft p-8 md:p-10">
+          <Badge tone="blue">Why MedX exists</Badge>
+          <h2 className="mt-4 max-w-4xl text-4xl font-black tracking-normal">
+            Healthcare AI needs a place where institutions can work together without giving up control.
+          </h2>
+          <p className="mt-5 max-w-4xl text-lg leading-8 text-white/70">
+            MedX is not here because federated learning is interesting. It is here because hospitals need a credible
+            way to collaborate, review evidence, understand limitations, and move carefully without centralizing raw
+            patient data.
+          </p>
+        </div>
+      </section>
+
+      <section id="how-it-works" className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
+        <p className="eyebrow">How MedX works</p>
+        <h2 className="mt-3 max-w-4xl text-4xl font-black tracking-normal">
+          A shared path from separate institutions to shared progress.
+        </h2>
+        <div className="mt-8 grid gap-3 md:grid-cols-4">
+          {howItWorks.map((step, index) => (
+            <MotionCard key={step} className={index < 3 ? "bg-panelSoft/70" : ""}>
+              <Badge tone={index < 3 ? "blue" : "mint"}>{index < 3 ? "Institution" : `Step ${index - 2}`}</Badge>
+              <p className="mt-4 text-lg font-black leading-7">{step}</p>
+              {index < howItWorks.length - 1 ? <p className="mt-3 text-sm text-white/40">↓</p> : null}
+            </MotionCard>
+          ))}
+        </div>
+      </section>
+
+      <section id="workflow" className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
+        <div className="grid gap-5 lg:grid-cols-[1.05fr_0.95fr]">
+          <MotionCard>
+            <Badge tone="mint">Hospital admin flow</Badge>
+            <h2 className="mt-4 text-4xl font-black tracking-normal">From workspace to evidence-backed reports.</h2>
+            <div className="mt-6 grid gap-3">
+              {hospitalAdminFlow.map((step, index) => (
+                <div key={step} className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-med-mint text-sm font-black text-night">
+                    {index + 1}
+                  </span>
+                  <p className="font-black text-white">{step}</p>
+                </div>
+              ))}
+            </div>
+          </MotionCard>
+          <MotionCard>
+            <Badge tone="blue">Researcher flow</Badge>
+            <h2 className="mt-4 text-4xl font-black tracking-normal">A technical path remains available.</h2>
+            <div className="mt-6 grid gap-3">
+              {researcherFlow.map((step, index) => (
+                <div key={step} className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-med-blue/35 bg-med-blue/10 text-sm font-black text-med-blue">
+                    {index + 1}
+                  </span>
+                  <p className="font-black text-white">{step}</p>
+                </div>
+              ))}
+            </div>
+          </MotionCard>
+        </div>
+      </section>
+
+      <section id="modules" className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
+        <p className="eyebrow">Platform modules</p>
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
           {productModules.map((module) => (
             <MotionCard key={module.title}>
               <h3 className="text-xl font-black">{module.title}</h3>
@@ -76,33 +160,100 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section id="proof" className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
-        <div className="grid gap-5 lg:grid-cols-2">
+      <section id="research-you-can-verify" className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
+        <div className="grid gap-5 lg:grid-cols-[0.95fr_1.05fr]">
           <MotionCard>
-            <Badge tone="blue">FedMed research proof</Badge>
-            <h2 className="mt-4 text-4xl font-black tracking-normal">Real benchmark evidence, presented with restraint.</h2>
+            <Badge tone="mint">Research you can verify</Badge>
+            <h2 className="mt-4 text-4xl font-black tracking-normal">Quiet evidence, not marketing theater.</h2>
             <p className="mt-4 leading-7 text-white/70">
-              MedX is designed to show ROC-AUC, F1, DP epsilon, calibration caveats, and research limitations
-              from exported FedMed artifacts.
+              The current MedX evidence layer is powered by FedMed research reports. The numbers are shown with
+              limitations, not hidden behind claims.
             </p>
+            <Link href="/research" className="mt-5 inline-flex rounded-lg bg-med-mint px-4 py-2 text-sm font-black text-night">
+              Open Research Hub
+            </Link>
           </MotionCard>
-          <ClaimBoundary />
+          <div className="grid gap-4 sm:grid-cols-2">
+            {[
+              ["Benchmark runs", evidence.executiveSummary.benchmarkCompletion],
+              ["Dataset", "Real ChestMNIST"],
+              ["Seeds", evidence.seeds.join(", ")],
+              ["Failures", String(evidence.failureCount)],
+              ["Limitations", "Documented"],
+              ["Decision threshold limits", "Documented"]
+            ].map(([label, value]) => (
+              <MotionCard key={label}>
+                <p className="text-sm text-white/55">{label}</p>
+                <p className="mt-3 text-3xl font-black">{value}</p>
+              </MotionCard>
+            ))}
+          </div>
         </div>
       </section>
 
       <section id="honesty" className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
-        <div className="surface-soft p-8">
-          <Badge tone="amber">Limitations and honesty</Badge>
-          <h2 className="mt-4 text-4xl font-black tracking-normal">The restraint is part of the product.</h2>
-          <p className="mt-4 max-w-4xl text-lg leading-8 text-white/70">
-            This MVP is a product shell. It does not provide production deployment, clinical validation,
-            HIPAA compliance, GDPR compliance, or regulated diagnostic workflows.
+        <div className="surface-soft border-med-amber/30 p-8 md:p-10">
+          <Badge tone="amber">Honesty</Badge>
+          <h2 className="mt-4 max-w-4xl text-5xl font-black leading-tight tracking-normal">
+            What MedX Does Not Claim
+          </h2>
+          <p className="mt-5 max-w-4xl text-lg leading-8 text-white/70">
+            Trust is earned through evidence. MedX is designed to make evidence and limitations visible before any
+            institution treats a model as ready.
           </p>
+          <div className="mt-8 grid gap-4 md:grid-cols-5">
+            {[
+              "Not diagnostic software.",
+              "Not clinical deployment.",
+              "Not HIPAA/GDPR certified.",
+              "Not a replacement for medical review.",
+              "Not a substitute for clinical validation."
+            ].map((item) => (
+              <MotionCard key={item}>
+                <Badge tone="rose">Boundary</Badge>
+                <p className="mt-4 text-lg font-black leading-7">{item}</p>
+              </MotionCard>
+            ))}
+          </div>
         </div>
       </section>
+
+      <section id="screenshots" className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
+        <p className="eyebrow">Competition screenshots</p>
+        <h2 className="mt-3 max-w-4xl text-4xl font-black tracking-normal">
+          Presentation placeholders are ready for the product story.
+        </h2>
+        <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+          {screenshotPlaceholders.map((label) => (
+            <MotionCard key={label}>
+              <Badge tone="neutral">Screenshot placeholder</Badge>
+              <p className="mt-4 text-xl font-black">{label}</p>
+            </MotionCard>
+          ))}
+        </div>
+      </section>
+
+      <section id="future" className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
+        <p className="eyebrow">The future</p>
+        <h2 className="mt-3 max-w-4xl text-4xl font-black tracking-normal">
+          A platform where healthcare institutions build AI together without centralizing patient data.
+        </h2>
+        <div className="mt-8 grid gap-4 md:grid-cols-3">
+          {futureSteps.map(([horizon, description]) => (
+            <MotionCard key={horizon}>
+              <Badge tone="blue">{horizon}</Badge>
+              <p className="mt-4 text-lg font-black leading-7">{description}</p>
+            </MotionCard>
+          ))}
+        </div>
+      </section>
+
       <footer className="mx-auto max-w-7xl px-5 pb-10 pt-4 text-sm text-white/50 sm:px-8">
-        MedX is an evidence-led platform MVP around FedMed research artifacts. Research benchmark only; no clinical,
-        compliance, production deployment, or diagnostic claims.
+        MedX is a product platform MVP around FedMed research reports. It is not clinical diagnostic software,
+        not HIPAA/GDPR certified, and not production deployment.{" "}
+        <Link href="/claims" className="font-bold text-med-mint">
+          Read claims and boundaries.
+        </Link>
       </footer>
     </main>
   );

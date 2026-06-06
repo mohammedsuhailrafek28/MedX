@@ -50,6 +50,18 @@ export type FedMedEvidence = {
   calibrationWarning: string;
   reports: ImportedReport[];
   executiveSummary: ExecutiveEvidenceSummary;
+  importStatus: ArtifactImportStatus;
+};
+
+export type ArtifactImportStatus = {
+  source: "FedMed";
+  lastImport: string | null;
+  filesAvailable: number;
+  filesExpected: number;
+  missingArtifacts: string[];
+  staleDataWarning: string;
+  missingArtifactWarning: string;
+  importStatus: "Ready" | "Partial" | "Missing";
 };
 
 export type ExecutiveEvidenceSummary = {
@@ -156,6 +168,15 @@ export function loadFedMedEvidence(dataDir = DEFAULT_DATA_DIR): FedMedEvidence {
   const completedBenchmarkCount = csvRows.filter((row) => row.status === "ok").length;
   const failureCount = csvRows.filter((row) => row.status && row.status !== "ok").length;
 
+  const reports = loadReports(dataDir);
+  const importStatus = buildArtifactImportStatus({
+    csvAvailable: existsSync(csvPath),
+    summaryAvailable: Boolean(summary),
+    csvPath,
+    summaryPath,
+    reports
+  });
+
   return {
     dataDir,
     csvAvailable: existsSync(csvPath),
@@ -180,14 +201,52 @@ export function loadFedMedEvidence(dataDir = DEFAULT_DATA_DIR): FedMedEvidence {
     ],
     calibrationWarning:
       "FedMed metric analysis indicates thresholding and calibration should be interpreted carefully; benchmark F1 is not a clinical performance claim.",
-    reports: loadReports(dataDir),
+    reports,
     executiveSummary: buildExecutiveSummary({
       completedBenchmarkCount,
       totalBenchmarkRuns: csvRows.length,
       dataset: summary?.config?.dataset ?? "Unavailable",
       methods,
       failureCount
-    })
+    }),
+    importStatus
+  };
+}
+
+export function buildArtifactImportStatus(input: {
+  csvAvailable: boolean;
+  summaryAvailable: boolean;
+  csvPath?: string;
+  summaryPath?: string;
+  reports: Pick<ImportedReport, "filename" | "available" | "lastImported">[];
+}): ArtifactImportStatus {
+  const coreFiles = [
+    { filename: "chestmnist_large_scale_results.csv", available: input.csvAvailable, lastImported: readOptionalDate(input.csvPath) },
+    { filename: "chestmnist_large_scale_summary.json", available: input.summaryAvailable, lastImported: readOptionalDate(input.summaryPath) }
+  ];
+  const files = [...coreFiles, ...input.reports];
+  const availableFiles = files.filter((file) => file.available);
+  const missingArtifacts = files.filter((file) => !file.available).map((file) => file.filename);
+  const latestImport = availableFiles
+    .map((file) => file.lastImported)
+    .filter((value): value is string => Boolean(value))
+    .sort()
+    .at(-1) ?? null;
+
+  return {
+    source: "FedMed",
+    lastImport: latestImport,
+    filesAvailable: availableFiles.length,
+    filesExpected: files.length,
+    missingArtifacts,
+    staleDataWarning: latestImport
+      ? "Demo import status only; verify freshness before presentation or research use."
+      : "No imported timestamp available.",
+    missingArtifactWarning:
+      missingArtifacts.length > 0
+        ? "Some FedMed artifacts are missing. MedX does not estimate missing evidence."
+        : "No missing artifact warning.",
+    importStatus: availableFiles.length === 0 ? "Missing" : missingArtifacts.length > 0 ? "Partial" : "Ready"
   };
 }
 
@@ -403,6 +462,13 @@ function readImportedDate(reportPath: string): string | null {
   } catch {
     return null;
   }
+}
+
+function readOptionalDate(reportPath?: string): string | null {
+  if (!reportPath || !existsSync(reportPath)) {
+    return null;
+  }
+  return readImportedDate(reportPath);
 }
 
 function missingReport(slug: string): ImportedReport {

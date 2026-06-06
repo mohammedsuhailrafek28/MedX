@@ -1,13 +1,12 @@
 import Link from "next/link";
 import { ClaimBoundary } from "@/components/ClaimBoundary";
 import { MotionSection } from "@/components/MotionSection";
+import { topNavItems } from "@/components/TopNav";
 
 const navItems = [
-  { href: "/dashboard", label: "Overview" },
-  { href: "/dashboard/fedmed", label: "FedMed Results" },
-  { href: "/dashboard/compliance", label: "Compliance" },
-  { href: "/dashboard/artifacts", label: "Artifacts" },
-  { href: "/dashboard/settings", label: "Settings" }
+  ...topNavItems,
+  { href: "/dashboard/fedmed", label: "FedMed Viewer" },
+  { href: "/dashboard/artifacts", label: "Research Artifacts" }
 ];
 
 export function DashboardShell({ children }: { children: React.ReactNode }) {

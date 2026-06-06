@@ -1,10 +1,20 @@
 # MedX Architecture
 
-MedX is organized as a product shell around privacy-preserving healthcare AI workflows. The current MVP is a Next.js App Router frontend, role and module contracts, compliance gap data, and a FedMed artifact boundary.
+MedX is organized as a product shell around privacy-preserving healthcare AI workflows. The current MVP is a Next.js App Router frontend with product routes for non-technical users and a dedicated Research Hub that preserves the FedMed evidence portal.
 
 ## Product Layers
 
-1. Landing page at `/`
+1. Product platform routes
+   - Home at `/`
+   - Workspaces at `/workspaces`
+   - Models at `/models`
+   - Collaborations at `/collaborations`
+   - Privacy Center at `/privacy-center`
+   - Executive Evidence at `/evidence`
+   - Research Hub at `/research`
+   - Settings at `/settings`
+
+2. Landing page at `/`
    - Hero
    - Problem and solution narrative
    - Product modules
@@ -12,17 +22,17 @@ MedX is organized as a product shell around privacy-preserving healthcare AI wor
    - Honesty and limitation section
    - Call to action
 
-2. Dashboard skeleton at `/dashboard`
+3. Dashboard skeleton at `/dashboard`
    - Admin view
    - Hospital view
    - Researcher view
    - Compliance view
 
-3. Evidence surfaces
+4. Evidence surfaces
    - FedMed Results Viewer at `/dashboard/fedmed`
    - Compliance Gap Tracker at `/dashboard/compliance`
    - Research Artifact Explorer at `/dashboard/artifacts`
-   - Platform Settings placeholder at `/dashboard/settings`
+   - Platform Settings placeholder at `/settings` and `/dashboard/settings`
 
 4. Domain contracts
    - Roles and permissions

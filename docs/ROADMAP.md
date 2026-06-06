@@ -6,6 +6,7 @@
 - Product strategy documented
 - Next.js App Router frontend shell added
 - Product landing route added
+- Product platform routes added for workspaces, models, collaborations, privacy center, evidence, research, and settings
 - Dashboard skeleton routes added
 - Role model for admin, hospital, and researcher users
 - FedMed artifact integration boundary
