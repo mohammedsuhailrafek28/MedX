@@ -48,10 +48,10 @@ export default async function WorkspaceDetailPage({ params }: { params: Promise<
 
       <Section title="Members" subtitle="Institutions participating in this workspace.">
         {workspace.members.map((member) => (
-          <MotionCard key={member.name}>
+          <div key={member.name} className="flex items-center justify-between gap-4 border-b border-white/10 p-5 last:border-b-0">
+            <h3 className="text-xl font-black text-white">{member.name}</h3>
             <Badge tone="blue">{member.role}</Badge>
-            <h3 className="mt-4 text-2xl font-black">{member.name}</h3>
-          </MotionCard>
+          </div>
         ))}
       </Section>
 
@@ -80,22 +80,24 @@ export default async function WorkspaceDetailPage({ params }: { params: Promise<
         ))}
       </Section>
 
-      <section className="mt-14 grid gap-5 lg:grid-cols-3">
-        <MotionCard>
+      <section className="mt-14 overflow-hidden rounded-lg border border-white/10 bg-white/[0.035]">
+        <div className="grid divide-y divide-white/10 lg:grid-cols-3 lg:divide-x lg:divide-y-0">
+        <div className="p-6">
           <Badge tone="mint">Evidence</Badge>
           <h2 className="mt-4 text-3xl font-black">{workspace.evidenceReports} evidence reports</h2>
           <p className="mt-3 leading-7 text-white/68">Evidence generated and preserved for review.</p>
-        </MotionCard>
-        <MotionCard>
+        </div>
+        <div className="p-6">
           <Badge tone="blue">Privacy</Badge>
           <h2 className="mt-4 text-3xl font-black">High privacy strength</h2>
           <p className="mt-3 leading-7 text-white/68">Patient data remains inside participating institutions.</p>
-        </MotionCard>
-        <MotionCard>
+        </div>
+        <div className="p-6">
           <Badge tone="amber">Readiness</Badge>
           <h2 className="mt-4 text-3xl font-black">{workspace.readiness}</h2>
           <p className="mt-3 leading-7 text-white/68">Research foundation only; not clinical deployment.</p>
-        </MotionCard>
+        </div>
+        </div>
       </section>
 
       <section className="mt-14">
@@ -120,7 +122,7 @@ function Section({ title, subtitle, children }: { title: string; subtitle: strin
     <section className="mt-14">
       <p className="eyebrow">{title}</p>
       <p className="mt-3 max-w-3xl text-lg leading-8 text-white/68">{subtitle}</p>
-      <div className="mt-6 grid gap-5 lg:grid-cols-3">{children}</div>
+      <div className="mt-6 overflow-hidden rounded-lg border border-white/10 bg-white/[0.035] lg:grid lg:grid-cols-3">{children}</div>
     </section>
   );
 }

@@ -75,12 +75,12 @@ export default function LandingPage() {
         <h2 className="mt-3 max-w-4xl text-4xl font-black tracking-normal">
           The problem is not only model quality. It is how institutions are forced to work.
         </h2>
-        <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-8 divide-y divide-white/10 overflow-hidden rounded-lg border border-white/10 bg-white/[0.035]">
           {failureStories.map(([title, description]) => (
-            <MotionCard key={title}>
-              <h3 className="text-xl font-black">{title}</h3>
-              <p className="mt-3 text-sm leading-6 text-white/65">{description}</p>
-            </MotionCard>
+            <div key={title} className="grid gap-3 p-5 md:grid-cols-[0.38fr_0.62fr] md:items-start md:p-6">
+              <h3 className="text-xl font-black text-white">{title}</h3>
+              <p className="text-sm leading-6 text-white/65">{description}</p>
+            </div>
           ))}
         </div>
       </section>
@@ -104,14 +104,21 @@ export default function LandingPage() {
         <h2 className="mt-3 max-w-4xl text-4xl font-black tracking-normal">
           A shared path from separate institutions to shared progress.
         </h2>
-        <div className="mt-8 grid gap-3 md:grid-cols-4">
+        <div className="mt-8 rounded-lg border border-white/10 bg-white/[0.035] p-4 md:p-5">
+          <div className="grid gap-3 md:grid-cols-4">
           {howItWorks.map((step, index) => (
-            <MotionCard key={step} className={index < 3 ? "bg-panelSoft/70" : ""}>
+            <div
+              key={step}
+              className={`rounded-lg border p-4 ${
+                index < 3 ? "border-med-blue/20 bg-med-blue/10" : "border-med-mint/20 bg-med-mint/10"
+              }`}
+            >
               <Badge tone={index < 3 ? "blue" : "mint"}>{index < 3 ? "Institution" : `Step ${index - 2}`}</Badge>
               <p className="mt-4 text-lg font-black leading-7">{step}</p>
-              {index < howItWorks.length - 1 ? <p className="mt-3 text-sm text-white/40">↓</p> : null}
-            </MotionCard>
+              {index < howItWorks.length - 1 ? <p className="mt-3 text-sm text-white/40">Next</p> : null}
+            </div>
           ))}
+          </div>
         </div>
       </section>
 
@@ -150,12 +157,15 @@ export default function LandingPage() {
 
       <section id="modules" className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
         <p className="eyebrow">Platform modules</p>
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
+        <div className="mt-6 overflow-hidden rounded-lg border border-white/10 bg-white/[0.035]">
           {productModules.map((module) => (
-            <MotionCard key={module.title}>
+            <div
+              key={module.title}
+              className="grid gap-3 border-b border-white/10 p-5 last:border-b-0 md:grid-cols-[0.32fr_0.68fr] md:p-6"
+            >
               <h3 className="text-xl font-black">{module.title}</h3>
-              <p className="mt-3 text-sm leading-6 text-white/65">{module.description}</p>
-            </MotionCard>
+              <p className="text-sm leading-6 text-white/65">{module.description}</p>
+            </div>
           ))}
         </div>
       </section>
@@ -173,7 +183,7 @@ export default function LandingPage() {
               Open Research Hub
             </Link>
           </MotionCard>
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="rounded-lg border border-white/10 bg-white/[0.035] p-5">
             {[
               ["Benchmark runs", evidence.executiveSummary.benchmarkCompletion],
               ["Dataset", "Real ChestMNIST"],
@@ -182,10 +192,13 @@ export default function LandingPage() {
               ["Limitations", "Documented"],
               ["Decision threshold limits", "Documented"]
             ].map(([label, value]) => (
-              <MotionCard key={label}>
+              <div
+                key={label}
+                className="flex items-center justify-between gap-4 border-b border-white/10 py-4 first:pt-0 last:border-b-0 last:pb-0"
+              >
                 <p className="text-sm text-white/55">{label}</p>
-                <p className="mt-3 text-3xl font-black">{value}</p>
-              </MotionCard>
+                <p className="text-right text-xl font-black text-white">{value}</p>
+              </div>
             ))}
           </div>
         </div>
@@ -201,7 +214,7 @@ export default function LandingPage() {
             Trust is earned through evidence. MedX is designed to make evidence and limitations visible before any
             institution treats a model as ready.
           </p>
-          <div className="mt-8 grid gap-4 md:grid-cols-5">
+          <div className="mt-8 flex flex-wrap gap-3">
             {[
               "Not diagnostic software.",
               "Not clinical deployment.",
@@ -209,10 +222,12 @@ export default function LandingPage() {
               "Not a replacement for medical review.",
               "Not a substitute for clinical validation."
             ].map((item) => (
-              <MotionCard key={item}>
-                <Badge tone="rose">Boundary</Badge>
-                <p className="mt-4 text-lg font-black leading-7">{item}</p>
-              </MotionCard>
+              <span
+                key={item}
+                className="rounded-full border border-med-amber/25 bg-night/35 px-4 py-3 text-sm font-black text-white"
+              >
+                {item}
+              </span>
             ))}
           </div>
         </div>

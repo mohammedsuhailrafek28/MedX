@@ -40,9 +40,9 @@ export default function ClaimsPage() {
       <section className="mt-12 grid gap-6 lg:grid-cols-2">
         <MotionCard>
           <Badge tone="mint">What MedX claims</Badge>
-          <div className="mt-6 grid gap-3">
+          <div className="mt-6 overflow-hidden rounded-lg border border-white/10 bg-white/[0.035]">
             {claims.map((claim) => (
-              <div key={claim} className="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+              <div key={claim} className="border-b border-white/10 p-4 last:border-b-0">
                 <p className="text-sm font-bold leading-6 text-white/82">{claim}</p>
               </div>
             ))}
@@ -50,9 +50,9 @@ export default function ClaimsPage() {
         </MotionCard>
         <MotionCard className="border-med-amber/25">
           <Badge tone="amber">What MedX does not claim</Badge>
-          <div className="mt-6 grid gap-3">
+          <div className="mt-6 overflow-hidden rounded-lg border border-white/10 bg-white/[0.035]">
             {nonClaims.map((claim) => (
-              <div key={claim} className="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+              <div key={claim} className="border-b border-white/10 p-4 last:border-b-0">
                 <p className="text-sm font-bold leading-6 text-white/82">{claim}</p>
               </div>
             ))}
@@ -60,12 +60,12 @@ export default function ClaimsPage() {
         </MotionCard>
       </section>
 
-      <section className="mt-14 grid gap-5 md:grid-cols-2">
+      <section className="mt-14 overflow-hidden rounded-lg border border-white/10 bg-white/[0.035]">
         {boundaries.map(([title, description]) => (
-          <MotionCard key={title}>
+          <div key={title} className="grid gap-3 border-b border-white/10 p-5 last:border-b-0 md:grid-cols-[0.32fr_0.68fr] md:p-6">
             <Badge tone="blue">{title}</Badge>
-            <p className="mt-4 text-sm leading-6 text-white/68">{description}</p>
-          </MotionCard>
+            <p className="text-sm leading-6 text-white/68">{description}</p>
+          </div>
         ))}
       </section>
     </ProductPageShell>

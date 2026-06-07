@@ -108,13 +108,15 @@ export default function MissionControlPage() {
         </MotionCard>
       </section>
 
-      <section className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-6">
+      <section className="mt-12 overflow-hidden rounded-lg border border-white/10 bg-white/[0.035]">
+        <div className="grid divide-y divide-white/10 md:grid-cols-2 md:divide-x md:divide-y-0 xl:grid-cols-6">
         {networkOverview.map(([label, value]) => (
-          <MotionCard key={label} className="xl:min-h-40">
+          <div key={label} className="p-5 xl:min-h-36">
             <p className="text-sm text-white/55">{label}</p>
             <p className="mt-3 text-3xl font-black text-white">{value}</p>
-          </MotionCard>
+          </div>
         ))}
+        </div>
       </section>
 
       <section className="mt-14">
@@ -140,22 +142,27 @@ export default function MissionControlPage() {
             View registry
           </Link>
         </div>
-        <div className="grid gap-5 lg:grid-cols-3">
+        <div className="overflow-hidden rounded-lg border border-white/10 bg-white/[0.035]">
           {operationsModels.map((model) => (
-            <MotionCard key={model.slug}>
-              <div className="flex flex-wrap gap-2">
-                <Badge tone="blue">{model.monitoringDemo.healthStatus}</Badge>
-                <Badge tone="mint">{model.privacyStrength}</Badge>
+            <div
+              key={model.slug}
+              className="grid gap-4 border-b border-white/10 p-5 last:border-b-0 lg:grid-cols-[0.8fr_1.2fr] lg:items-center"
+            >
+              <div>
+                <div className="flex flex-wrap gap-2">
+                  <Badge tone="blue">{model.monitoringDemo.healthStatus}</Badge>
+                  <Badge tone="mint">{model.privacyStrength}</Badge>
+                </div>
+                <h3 className="mt-4 text-2xl font-black text-white">{model.name}</h3>
               </div>
-              <h3 className="mt-5 text-2xl font-black text-white">{model.name}</h3>
-              <div className="mt-5 grid gap-3 text-sm text-white/70">
-                <p>Health: <strong className="text-white">{model.monitoringDemo.overallHealth}</strong></p>
-                <p>Evidence: <strong className="text-white">{model.evidence}</strong></p>
-                <p>Privacy: <strong className="text-white">{model.privacyStrength}</strong></p>
-                <p>Explainability: <strong className="text-white">{model.explainability}</strong></p>
-                <p>Monitoring status: <strong className="text-white">{model.monitoringDemo.status}</strong></p>
+              <div className="grid gap-3 text-sm text-white/70 sm:grid-cols-2 xl:grid-cols-5">
+                <StatusCell label="Health" value={model.monitoringDemo.overallHealth} />
+                <StatusCell label="Evidence" value={model.evidence} />
+                <StatusCell label="Privacy" value={model.privacyStrength} />
+                <StatusCell label="Explainability" value={model.explainability} />
+                <StatusCell label="Monitoring" value={model.monitoringDemo.status} />
               </div>
-            </MotionCard>
+            </div>
           ))}
         </div>
       </section>
@@ -245,11 +252,14 @@ export default function MissionControlPage() {
               Open Artifact Explorer
             </Link>
           </div>
-          <div className="mt-6 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+          <div className="mt-6 overflow-hidden rounded-lg border border-white/10 bg-white/[0.035]">
             {importStatus.map(([label, value]) => (
-              <div key={label} className="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+              <div
+                key={label}
+                className="flex items-center justify-between gap-4 border-b border-white/10 p-4 last:border-b-0"
+              >
                 <p className="text-sm text-white/55">{label}</p>
-                <p className="mt-2 text-sm font-black leading-6 text-white">{value}</p>
+                <p className="text-right text-sm font-black leading-6 text-white">{value}</p>
               </div>
             ))}
           </div>
@@ -274,5 +284,14 @@ export default function MissionControlPage() {
         </div>
       </section>
     </ProductPageShell>
+  );
+}
+
+function StatusCell({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="rounded-lg border border-white/10 bg-white/[0.04] p-3">
+      <p className="text-xs font-bold uppercase tracking-normal text-white/40">{label}</p>
+      <p className="mt-2 font-black leading-5 text-white">{value}</p>
+    </div>
   );
 }

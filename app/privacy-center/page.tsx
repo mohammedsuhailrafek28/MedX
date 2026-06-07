@@ -21,13 +21,15 @@ export default function PrivacyCenterPage() {
         sending raw patient data into a shared product surface.
       </p>
 
-      <section className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-5">
+      <section className="mt-10 overflow-hidden rounded-lg border border-white/10 bg-white/[0.035]">
+        <div className="grid divide-y divide-white/10 md:grid-cols-2 md:divide-x md:divide-y-0 xl:grid-cols-5">
         {privacyOverview.map(([label, value]) => (
-          <MotionCard key={label} className="xl:min-h-44">
+          <div key={label} className="p-5 xl:min-h-40">
             <p className="text-sm text-white/55">{label}</p>
             <p className="mt-4 text-2xl font-black leading-tight">{value}</p>
-          </MotionCard>
+          </div>
         ))}
+        </div>
       </section>
 
       <section className="mt-14 grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
@@ -63,12 +65,12 @@ export default function PrivacyCenterPage() {
 
       <section className="mt-14">
         <p className="eyebrow">Trust Controls</p>
-        <div className="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-5">
+        <div className="mt-6 overflow-hidden rounded-lg border border-white/10 bg-white/[0.035]">
           {trustControls.map((control) => (
-            <MotionCard key={control}>
+            <div key={control} className="flex items-center justify-between gap-4 border-b border-white/10 p-5 last:border-b-0">
+              <p className="font-black leading-7 text-white">{control}</p>
               <Badge tone="mint">Available</Badge>
-              <p className="mt-4 text-xl font-black leading-7">{control}</p>
-            </MotionCard>
+            </div>
           ))}
         </div>
       </section>
