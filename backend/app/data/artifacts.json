@@ -1,0 +1,38 @@
+[
+  {
+    "slug": "chestmnist-benchmark-report",
+    "title": "ChestMNIST benchmark report",
+    "artifactType": "Benchmark report",
+    "source": "FedMed",
+    "available": true,
+    "claimStatus": "Research artifact only; not clinical validation.",
+    "summary": "Large-scale ChestMNIST benchmark evidence imported for product review."
+  },
+  {
+    "slug": "metric-analysis",
+    "title": "Metric analysis",
+    "artifactType": "Metric analysis",
+    "source": "FedMed",
+    "available": true,
+    "claimStatus": "Research artifact only; threshold-sensitive metrics are not clinical claims.",
+    "summary": "Documents why threshold selection affects F1 and why ROC-AUC must be interpreted carefully."
+  },
+  {
+    "slug": "calibration-analysis",
+    "title": "Calibration analysis",
+    "artifactType": "Calibration analysis",
+    "source": "FedMed",
+    "available": true,
+    "claimStatus": "Calibration remains incomplete for completed benchmark runs.",
+    "summary": "Documents missing prediction persistence in completed runs and the plan for future calibration evidence."
+  },
+  {
+    "slug": "healthcare-readiness-gap-analysis",
+    "title": "Healthcare readiness gap analysis",
+    "artifactType": "Healthcare readiness analysis",
+    "source": "FedMed",
+    "available": true,
+    "claimStatus": "Gap analysis only; not HIPAA, GDPR, clinical, or audit certification.",
+    "summary": "Tracks compliance, validation, safety, and audit gaps honestly."
+  }
+]

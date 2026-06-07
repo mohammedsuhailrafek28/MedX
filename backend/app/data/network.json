@@ -1,0 +1,24 @@
+{
+  "metrics": [
+    { "label": "Active institutions", "value": "4" },
+    { "label": "Shared models", "value": "3" },
+    { "label": "Evidence reports", "value": "12" },
+    { "label": "Participation rate", "value": "86%" },
+    { "label": "Privacy status", "value": "High" },
+    { "label": "Collaboration health", "value": "Healthy" }
+  ],
+  "timeline": [
+    "Apollo contributed new data",
+    "Evidence report generated",
+    "Research update completed",
+    "Model quality improved",
+    "Shared progress updated"
+  ],
+  "globalModel": {
+    "status": "Healthy",
+    "evidence": "Available",
+    "privacy": "High",
+    "explainability": "Enabled",
+    "readiness": "Research Foundation"
+  }
+}

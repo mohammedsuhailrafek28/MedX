@@ -1,0 +1,26 @@
+[
+  {
+    "id": "audit-001",
+    "timestamp": "2026-06-06T23:40:00+05:30",
+    "actor": "MedX demo system",
+    "action": "Mission Control summary generated",
+    "scope": "mission-control",
+    "claimBoundary": "Simulated product data; no live hospital integration."
+  },
+  {
+    "id": "audit-002",
+    "timestamp": "2026-06-06T23:41:00+05:30",
+    "actor": "MedX demo system",
+    "action": "FedMed artifacts listed",
+    "scope": "artifacts",
+    "claimBoundary": "Research artifacts only; not clinical validation."
+  },
+  {
+    "id": "audit-003",
+    "timestamp": "2026-06-06T23:42:00+05:30",
+    "actor": "MedX demo system",
+    "action": "Model health demo surfaced",
+    "scope": "models",
+    "claimBoundary": "Demonstration monitoring only; not regulatory monitoring."
+  }
+]

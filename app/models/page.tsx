@@ -1,10 +1,16 @@
 import Link from "next/link";
+import { ApiStatusIndicator } from "@/components/ApiStatusIndicator";
 import { Badge } from "@/components/Badge";
 import { MotionCard } from "@/components/MotionCard";
 import { ProductPageShell } from "@/components/ProductPageShell";
-import { modelRegistryMetrics, models, type ModelHealth } from "@/lib/product-platform";
+import { medxApi, withApiFallback } from "@/lib/api";
+import { models, type ModelHealth, type RegistryModel } from "@/lib/product-platform";
 
-export default function ModelsPage() {
+export default async function ModelsPage() {
+  const modelResult = await withApiFallback(() => medxApi.models(), models);
+  const displayedModels = modelResult.data;
+  const metrics = buildModelRegistryMetrics(displayedModels);
+
   return (
     <ProductPageShell>
       <p className="eyebrow">Model Registry</p>
@@ -15,9 +21,12 @@ export default function ModelsPage() {
         MedX presents models the way healthcare teams need to review them: quality, evidence, explainability,
         privacy strength, readiness, version, and progress.
       </p>
+      <div className="mt-5">
+        <ApiStatusIndicator status={modelResult.status} error={modelResult.error?.message ?? null} />
+      </div>
 
       <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-6">
-        {modelRegistryMetrics.map(([label, value]) => (
+        {metrics.map(([label, value]) => (
           <MotionCard key={label}>
             <p className="text-sm text-white/55">{label}</p>
             <p className="mt-3 text-3xl font-black">{value}</p>
@@ -26,7 +35,7 @@ export default function ModelsPage() {
       </div>
 
       <div className="mt-10 grid gap-5 lg:grid-cols-2">
-        {models.map((model) => (
+        {displayedModels.map((model) => (
           <MotionCard key={model.slug}>
             <div className="flex flex-wrap gap-2">
               <Badge tone={toneForHealth(model.status)}>{model.status}</Badge>
@@ -53,6 +62,20 @@ export default function ModelsPage() {
       </div>
     </ProductPageShell>
   );
+}
+
+function buildModelRegistryMetrics(sourceModels: RegistryModel[]) {
+  return [
+    ["Total models", String(sourceModels.length)],
+    ["Healthy models", String(sourceModels.filter((model) => model.status === "Healthy").length)],
+    [
+      "Research models",
+      String(sourceModels.filter((model) => model.status === "Research Only" || model.researchStatus.toLowerCase().includes("research")).length)
+    ],
+    ["Evidence reports", "12"],
+    ["Explainability enabled", String(sourceModels.filter((model) => model.explainability === "Available").length)],
+    ["Privacy status", sourceModels.length ? "High" : "Unavailable"]
+  ];
 }
 
 function toneForHealth(status: ModelHealth) {

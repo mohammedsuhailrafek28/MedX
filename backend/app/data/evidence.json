@@ -1,0 +1,11 @@
+{
+  "cards": [
+    { "label": "Evidence completion", "value": "12/12", "detail": "Imported FedMed research evidence runs." },
+    { "label": "Dataset", "value": "ChestMNIST", "detail": "Real ChestMNIST research dataset, not synthetic data." },
+    { "label": "Privacy budget", "value": "4.2559", "detail": "Research privacy signal, not compliance certification." },
+    { "label": "Readiness", "value": "Research-only", "detail": "Not production or clinical deployment readiness." }
+  ],
+  "strongestLimitation": "F1 is near zero at threshold 0.5; calibration was not measured for this completed run.",
+  "reportSummary": "Evidence reports, model quality analysis, decision threshold analysis, and healthcare readiness gaps remain available in the Research Hub.",
+  "claimBoundary": "Research evidence only; not clinical validation, diagnostic software, or compliance certification."
+}

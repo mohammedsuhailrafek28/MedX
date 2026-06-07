@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ApiStatusIndicator } from "@/components/ApiStatusIndicator";
 import { Badge } from "@/components/Badge";
 import { MotionCard } from "@/components/MotionCard";
 import { ProductPageShell } from "@/components/ProductPageShell";
+import { medxApi, withApiFallback, type ApiModelExplainabilitySurface } from "@/lib/api";
 import { getModel, models } from "@/lib/product-platform";
 
 export function generateStaticParams() {
@@ -17,7 +19,21 @@ export default async function ModelExplainabilityPage({ params }: { params: Prom
     notFound();
   }
 
-  const demo = model.explanationDemo;
+  const fallbackExplainability: ApiModelExplainabilitySurface = {
+    slug: model.slug,
+    modelName: model.name,
+    version: model.version,
+    explanationDemo: model.explanationDemo,
+    limits: [
+      "Heatmaps are not medical proof.",
+      "Explainability does not equal correctness.",
+      "Human review is required.",
+      "Clinical validation is not complete."
+    ]
+  };
+  const explainabilityResult = await withApiFallback(() => medxApi.modelExplainability(model.slug), fallbackExplainability);
+  const explainability = explainabilityResult.data;
+  const demo = explainability.explanationDemo;
 
   return (
     <ProductPageShell>
@@ -32,18 +48,21 @@ export default async function ModelExplainabilityPage({ params }: { params: Prom
             <Badge tone="rose">Not clinical interpretation</Badge>
           </div>
           <h1 className="mt-5 max-w-5xl text-5xl font-black leading-tight tracking-normal text-white">
-            Clinical review support demo for {model.name}
+            Clinical review support demo for {explainability.modelName}
           </h1>
           <p className="mt-5 max-w-3xl text-lg leading-8 text-white/68">
             MedX shows how a doctor or review team could inspect a model signal with visual context, version
             history, privacy status, and documented limits. This page uses simulated demonstration data only.
           </p>
+          <div className="mt-5">
+            <ApiStatusIndicator status={explainabilityResult.status} error={explainabilityResult.error?.message ?? null} />
+          </div>
         </div>
 
         <MotionCard className="border-med-amber/25">
           <p className="eyebrow">Decision Support Demo</p>
           <p className="mt-4 text-sm text-white/55">Model</p>
-          <p className="mt-2 text-2xl font-black text-white">{model.name}</p>
+          <p className="mt-2 text-2xl font-black text-white">{explainability.modelName}</p>
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
             <Signal label="Prediction" value={demo.prediction} />
             <Signal label="Confidence" value={demo.confidence} />
@@ -90,12 +109,7 @@ export default async function ModelExplainabilityPage({ params }: { params: Prom
           <MotionCard className="border-med-amber/25">
             <p className="eyebrow">Explanation Limits</p>
             <div className="mt-5 grid gap-3">
-              {[
-                "Heatmaps are not medical proof.",
-                "Explainability does not equal correctness.",
-                "Human review is required.",
-                "Clinical validation is not complete."
-              ].map((limit) => (
+              {explainability.limits.map((limit) => (
                 <div key={limit} className="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
                   <p className="text-sm font-bold text-white/80">{limit}</p>
                 </div>
@@ -110,7 +124,7 @@ export default async function ModelExplainabilityPage({ params }: { params: Prom
         <div className="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           <InfoCard title="Confidence" value={demo.confidence} />
           <InfoCard title="Highlighted region" value={demo.highlightedRegion} />
-          <InfoCard title="Model version" value={model.version} />
+          <InfoCard title="Model version" value={explainability.version} />
           <InfoCard title="Evidence report" value={demo.evidenceReport} />
           <InfoCard title="Privacy status" value={demo.privacyStatus} />
           <InfoCard title="Human review required" value="Yes" />

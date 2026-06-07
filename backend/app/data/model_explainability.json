@@ -1,0 +1,16 @@
+[
+  {
+    "slug": "pneumonia-detection-v1-4",
+    "modelName": "Pneumonia Detection v1.4",
+    "version": "v1.4",
+    "explanationDemo": {
+      "prediction": "Pneumonia signal detected",
+      "confidence": "91%",
+      "status": "Demonstration only",
+      "highlightedRegion": "Upper-right lung region",
+      "evidenceReport": "ChestMNIST benchmark evidence available",
+      "privacyStatus": "High privacy strength"
+    },
+    "limits": ["Heatmaps are not medical proof.", "Explainability does not equal correctness.", "Human review is required.", "Clinical validation is not complete."]
+  }
+]

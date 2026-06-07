@@ -1,0 +1,29 @@
+{
+  "overview": [
+    { "label": "Privacy Strength", "value": "High" },
+    { "label": "Raw data movement", "value": "None" },
+    { "label": "Institution control", "value": "Preserved" },
+    { "label": "Evidence generated", "value": "Available" },
+    { "label": "Compliance status", "value": "Gap-tracked, not certified" }
+  ],
+  "budget": {
+    "label": "Privacy Budget",
+    "status": "Protected",
+    "epsilon": "epsilon = 4.2559",
+    "explanation": "Lower privacy budget usage means stronger privacy preservation. This is a research signal, not a medical compliance claim."
+  },
+  "dataMovementSteps": ["Hospital A", "Hospital B", "Hospital C", "Only model updates move", "Global model improves"],
+  "trustControls": [
+    "Data stays local",
+    "Privacy budget tracked",
+    "Evidence reports generated",
+    "Explainability available",
+    "Compliance gaps documented"
+  ],
+  "claimBoundaries": [
+    "Not HIPAA/GDPR certified",
+    "Not clinical deployment",
+    "Not diagnostic software",
+    "Not a replacement for medical governance"
+  ]
+}

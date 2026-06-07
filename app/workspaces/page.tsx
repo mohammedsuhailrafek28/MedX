@@ -1,10 +1,15 @@
 import Link from "next/link";
+import { ApiStatusIndicator } from "@/components/ApiStatusIndicator";
 import { Badge } from "@/components/Badge";
 import { MotionCard } from "@/components/MotionCard";
 import { ProductPageShell } from "@/components/ProductPageShell";
+import { medxApi, withApiFallback } from "@/lib/api";
 import { hospitalAdminFlow, workspaces } from "@/lib/product-platform";
 
-export default function WorkspacesPage() {
+export default async function WorkspacesPage() {
+  const workspaceResult = await withApiFallback(() => medxApi.workspaces(), workspaces);
+  const displayedWorkspaces = workspaceResult.data;
+
   return (
     <ProductPageShell>
       <p className="eyebrow">Workspaces</p>
@@ -15,6 +20,9 @@ export default function WorkspacesPage() {
         Think shared hospital organizations: members, AI models, evidence reports, privacy settings, and a timeline of
         shared work.
       </p>
+      <div className="mt-5">
+        <ApiStatusIndicator status={workspaceResult.status} error={workspaceResult.error?.message ?? null} />
+      </div>
       <section className="mt-10 rounded-[2rem] border border-med-mint/25 bg-med-mint/10 p-6 md:p-8">
         <Badge tone="mint">Hospital admin flow</Badge>
         <h2 className="mt-4 text-3xl font-black text-white">Start with a workspace. End with reviewable reports.</h2>
@@ -28,7 +36,7 @@ export default function WorkspacesPage() {
         </div>
       </section>
       <div className="mt-10 grid gap-5 lg:grid-cols-2">
-        {workspaces.map((workspace) => (
+        {displayedWorkspaces.map((workspace) => (
           <MotionCard key={workspace.name}>
             <div className="flex flex-wrap gap-2">
               <Badge tone={workspace.status === "Healthy" ? "mint" : workspace.status === "Experimental" ? "amber" : "blue"}>

@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Shared chest imaging study",
+    "partners": "3 institutions",
+    "purpose": "Evaluate model quality without moving patient data.",
+    "evidence": "Evidence reports available"
+  },
+  {
+    "name": "Explainability review group",
+    "partners": "Hospitals + researchers",
+    "purpose": "Review evidence cards, reports, and model limitations.",
+    "evidence": "Research reports available"
+  },
+  {
+    "name": "Privacy readiness pilot",
+    "partners": "Administrators + technical teams",
+    "purpose": "Track privacy, compliance, audit, and safety gaps before deployment claims.",
+    "evidence": "Gap tracker available"
+  }
+]

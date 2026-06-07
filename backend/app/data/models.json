@@ -1,0 +1,192 @@
+[
+  {
+    "slug": "pneumonia-detection-v1-4",
+    "name": "Pneumonia Detection v1.4",
+    "status": "Healthy",
+    "evidence": "Available",
+    "explainability": "Available",
+    "privacyStrength": "High",
+    "researchStatus": "Research review",
+    "qualityScore": "82",
+    "lastUpdated": "2026-06-06",
+    "version": "v1.4",
+    "overview": "A chest imaging model under research review with evidence reports and explanation support.",
+    "readiness": "Research foundation",
+    "timeline": ["v1.2", "Evidence generated", "Explainability enabled", "Privacy improvements added", "v1.4 released"],
+    "explanationDemo": {
+      "prediction": "Pneumonia signal detected",
+      "confidence": "91%",
+      "status": "Demonstration only",
+      "highlightedRegion": "Upper-right lung region",
+      "evidenceReport": "ChestMNIST benchmark evidence available",
+      "privacyStatus": "High privacy strength"
+    },
+    "monitoringDemo": {
+      "status": "Monitoring",
+      "overallHealth": "Stable with warnings",
+      "lastChecked": "Demo timestamp: 2026-06-06 23:20 IST",
+      "healthStatus": "Monitoring",
+      "driftSignals": ["Data distribution shift", "Performance trend", "Institution variation", "Prediction confidence drift", "Explainability consistency"],
+      "institutionDrift": [
+        { "institution": "Apollo Chennai", "driftPercentage": 8, "severity": "Low", "recommendation": "Continue routine evidence review." },
+        { "institution": "Apollo Hyderabad", "driftPercentage": 18, "severity": "Moderate", "recommendation": "Review new incoming data before next model update." },
+        { "institution": "AIIMS Delhi", "driftPercentage": 12, "severity": "Moderate", "recommendation": "Compare recent cases against the last stable version." },
+        { "institution": "Fortis Mumbai", "driftPercentage": 24, "severity": "High", "recommendation": "Escalate for human review and generate an evidence report." }
+      ],
+      "timeline": ["Distribution shift detected", "Evidence report generated", "Human review recommended", "Model update scheduled"],
+      "suggestedActions": ["Review recent institution data", "Generate evidence report", "Compare against last stable version", "Schedule retraining", "Escalate for human review"]
+    }
+  },
+  {
+    "slug": "chest-xray-foundation-model",
+    "name": "Chest X-Ray Foundation Model",
+    "status": "Monitoring",
+    "evidence": "Available",
+    "explainability": "Available",
+    "privacyStrength": "High",
+    "researchStatus": "Research foundation",
+    "qualityScore": "79",
+    "lastUpdated": "2026-06-06",
+    "version": "v2.1",
+    "overview": "A foundation model concept for chest imaging research and shared evidence review.",
+    "readiness": "Research foundation",
+    "timeline": ["v1.8", "Evidence report generated", "Privacy review completed", "Shared progress updated", "v2.1 released"],
+    "explanationDemo": {
+      "prediction": "Chest imaging pattern highlighted",
+      "confidence": "84%",
+      "status": "Demonstration only",
+      "highlightedRegion": "Central chest region",
+      "evidenceReport": "Research evidence available",
+      "privacyStatus": "High privacy strength"
+    },
+    "monitoringDemo": {
+      "status": "Monitoring",
+      "overallHealth": "Stable with warnings",
+      "lastChecked": "Demo timestamp: 2026-06-06 23:20 IST",
+      "healthStatus": "Monitoring",
+      "driftSignals": ["Data distribution shift", "Performance trend", "Institution variation", "Prediction confidence drift", "Explainability consistency"],
+      "institutionDrift": [
+        { "institution": "Apollo Chennai", "driftPercentage": 10, "severity": "Low", "recommendation": "Continue routine evidence review." },
+        { "institution": "Apollo Hyderabad", "driftPercentage": 15, "severity": "Moderate", "recommendation": "Review new incoming data before the next model update." },
+        { "institution": "AIIMS Delhi", "driftPercentage": 9, "severity": "Low", "recommendation": "Keep monitoring confidence trends." },
+        { "institution": "Fortis Mumbai", "driftPercentage": 21, "severity": "High", "recommendation": "Generate an evidence report and request human review." }
+      ],
+      "timeline": ["Confidence pattern changed", "Evidence report generated", "Human review recommended", "Model update scheduled"],
+      "suggestedActions": ["Review recent institution data", "Generate evidence report", "Compare against last stable version", "Schedule retraining", "Escalate for human review"]
+    }
+  },
+  {
+    "slug": "retina-screening-v2",
+    "name": "Retina Screening v2",
+    "status": "Experimental",
+    "evidence": "Pending",
+    "explainability": "Available",
+    "privacyStrength": "High",
+    "researchStatus": "Experimental",
+    "qualityScore": "Early",
+    "lastUpdated": "2026-06-04",
+    "version": "v2.0",
+    "overview": "An early retinal screening model concept for workspace-level review.",
+    "readiness": "Experimental",
+    "timeline": ["v1.7", "Explainability enabled", "Evidence review planned", "Privacy review added", "v2.0 proposed"],
+    "explanationDemo": {
+      "prediction": "Retinal screening signal highlighted",
+      "confidence": "78%",
+      "status": "Demonstration only",
+      "highlightedRegion": "Macula-adjacent region",
+      "evidenceReport": "Evidence review pending",
+      "privacyStatus": "High privacy strength"
+    },
+    "monitoringDemo": {
+      "status": "Monitoring",
+      "overallHealth": "Needs research review",
+      "lastChecked": "Demo timestamp: 2026-06-06 23:20 IST",
+      "healthStatus": "Needs Review",
+      "driftSignals": ["Data distribution shift", "Performance trend", "Institution variation", "Prediction confidence drift", "Explainability consistency"],
+      "institutionDrift": [
+        { "institution": "Apollo Chennai", "driftPercentage": 16, "severity": "Moderate", "recommendation": "Review recent institution data before broader use." },
+        { "institution": "Apollo Hyderabad", "driftPercentage": 22, "severity": "High", "recommendation": "Escalate for human review." },
+        { "institution": "AIIMS Delhi", "driftPercentage": 14, "severity": "Moderate", "recommendation": "Compare against the last stable version." },
+        { "institution": "Fortis Mumbai", "driftPercentage": 20, "severity": "High", "recommendation": "Generate evidence report before next model update." }
+      ],
+      "timeline": ["Institution variation increased", "Evidence report requested", "Human review recommended", "Model update paused"],
+      "suggestedActions": ["Review recent institution data", "Generate evidence report", "Compare against last stable version", "Schedule retraining", "Escalate for human review"]
+    }
+  },
+  {
+    "slug": "brain-mri-foundation-model",
+    "name": "Brain MRI Foundation Model",
+    "status": "Research Only",
+    "evidence": "Pending",
+    "explainability": "Planned",
+    "privacyStrength": "Institution-controlled",
+    "researchStatus": "Research only",
+    "qualityScore": "Pending",
+    "lastUpdated": "2026-06-02",
+    "version": "v0.8",
+    "overview": "A research-only model concept for MRI collaboration planning.",
+    "readiness": "Research-only",
+    "timeline": ["v0.5", "Workspace created", "Evidence plan drafted", "Explainability planned", "v0.8 reviewed"],
+    "explanationDemo": {
+      "prediction": "MRI review signal unavailable",
+      "confidence": "Unavailable",
+      "status": "Demonstration only",
+      "highlightedRegion": "Demo not available",
+      "evidenceReport": "Evidence plan drafted",
+      "privacyStatus": "Institution-controlled"
+    },
+    "monitoringDemo": {
+      "status": "Monitoring",
+      "overallHealth": "Research only",
+      "lastChecked": "Demo timestamp: 2026-06-06 23:20 IST",
+      "healthStatus": "Research Only",
+      "driftSignals": ["Data distribution shift", "Performance trend", "Institution variation", "Prediction confidence drift", "Explainability consistency"],
+      "institutionDrift": [
+        { "institution": "Apollo Chennai", "driftPercentage": 0, "severity": "Low", "recommendation": "Monitoring demo only; no active model review." },
+        { "institution": "Apollo Hyderabad", "driftPercentage": 0, "severity": "Low", "recommendation": "Monitoring demo only; no active model review." },
+        { "institution": "AIIMS Delhi", "driftPercentage": 0, "severity": "Low", "recommendation": "Monitoring demo only; no active model review." },
+        { "institution": "Fortis Mumbai", "driftPercentage": 0, "severity": "Low", "recommendation": "Monitoring demo only; no active model review." }
+      ],
+      "timeline": ["Research workspace created", "Evidence plan drafted", "Monitoring demo prepared", "Human review required before readiness claims"],
+      "suggestedActions": ["Review recent institution data", "Generate evidence report", "Compare against last stable version", "Schedule retraining", "Escalate for human review"]
+    }
+  },
+  {
+    "slug": "sepsis-risk-predictor",
+    "name": "Sepsis Risk Predictor",
+    "status": "Monitoring",
+    "evidence": "Pending",
+    "explainability": "Planned",
+    "privacyStrength": "Workspace controlled",
+    "researchStatus": "Concept review",
+    "qualityScore": "Pending",
+    "lastUpdated": "2026-06-01",
+    "version": "v0.3",
+    "overview": "A concept-stage risk model placeholder for future healthcare AI collaboration.",
+    "readiness": "Concept",
+    "timeline": ["v0.1", "Clinical review requested", "Evidence requirements listed", "Privacy review pending", "v0.3 drafted"],
+    "explanationDemo": {
+      "prediction": "Risk pattern review unavailable",
+      "confidence": "Unavailable",
+      "status": "Demonstration only",
+      "highlightedRegion": "Demo not available",
+      "evidenceReport": "Evidence requirements listed",
+      "privacyStatus": "Workspace controlled"
+    },
+    "monitoringDemo": {
+      "status": "Monitoring",
+      "overallHealth": "Needs review before evidence claims",
+      "lastChecked": "Demo timestamp: 2026-06-06 23:20 IST",
+      "healthStatus": "Needs Review",
+      "driftSignals": ["Data distribution shift", "Performance trend", "Institution variation", "Prediction confidence drift", "Explainability consistency"],
+      "institutionDrift": [
+        { "institution": "Apollo Chennai", "driftPercentage": 19, "severity": "Moderate", "recommendation": "Review recent institution data." },
+        { "institution": "Apollo Hyderabad", "driftPercentage": 25, "severity": "High", "recommendation": "Escalate for human review." },
+        { "institution": "AIIMS Delhi", "driftPercentage": 17, "severity": "Moderate", "recommendation": "Generate evidence report before any readiness discussion." },
+        { "institution": "Fortis Mumbai", "driftPercentage": 13, "severity": "Moderate", "recommendation": "Compare against last stable version." }
+      ],
+      "timeline": ["Monitoring signal prepared", "Evidence requirements listed", "Human review recommended", "Readiness discussion paused"],
+      "suggestedActions": ["Review recent institution data", "Generate evidence report", "Compare against last stable version", "Schedule retraining", "Escalate for human review"]
+    }
+  }
+]

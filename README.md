@@ -114,16 +114,46 @@ Install frontend dependencies:
 npm install
 ```
 
-Run the Next.js app:
+Configure the frontend API URL:
+
+```powershell
+Copy-Item .env.example .env.local
+```
+
+`.env.local` should contain:
+
+```text
+NEXT_PUBLIC_MEDX_API_URL=http://localhost:8000
+```
+
+Start the FastAPI backend:
+
+```powershell
+python -m uvicorn backend.app.main:app --reload --host 127.0.0.1 --port 8000
+```
+
+Start the Next.js frontend in a second terminal:
 
 ```powershell
 npm run dev
 ```
 
+Local URLs:
+
+- Frontend: `http://localhost:3000`
+- Backend API: `http://localhost:8000`
+- Backend health check: `http://localhost:8000/health`
+
 Run Python product-contract tests:
 
 ```powershell
 python -m pytest
+```
+
+Run backend API tests:
+
+```powershell
+python -m pytest backend/app/tests
 ```
 
 Build the frontend:

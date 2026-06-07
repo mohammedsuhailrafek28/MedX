@@ -1,0 +1,95 @@
+[
+  {
+    "slug": "apollo",
+    "name": "Apollo Workspace",
+    "status": "Active",
+    "description": "A hospital-led workspace for chest imaging model review, evidence reports, privacy settings, and shared progress.",
+    "members": [
+      { "name": "Apollo Chennai", "role": "Hospital" },
+      { "name": "Apollo Hyderabad", "role": "Hospital" },
+      { "name": "Apollo Delhi", "role": "Hospital" }
+    ],
+    "models": [
+      { "name": "Pneumonia Detection v1.4", "evidence": "Available", "explainability": "Available", "privacyStrength": "High", "researchStatus": "Research review", "quality": "Improving" },
+      { "name": "Chest X-Ray Foundation Model", "evidence": "Available", "explainability": "Available", "privacyStrength": "High", "researchStatus": "Research foundation", "quality": "Stable" },
+      { "name": "Retina Screening v2", "evidence": "Pending", "explainability": "Planned", "privacyStrength": "Workspace controlled", "researchStatus": "Early review", "quality": "Pending" }
+    ],
+    "collaborations": [
+      { "title": "Chest imaging evidence review", "description": "Partner hospitals review model quality and limitations without sharing raw patient data.", "activity": "Evidence report generated" },
+      { "title": "Explainability review", "description": "Clinical reviewers inspect explanation availability before any readiness discussion.", "activity": "Shared progress updated" }
+    ],
+    "evidenceReports": 7,
+    "privacyStatus": "Patient data remains inside institutions",
+    "timeline": ["Apollo Chennai joined workspace", "Apollo Hyderabad added model review notes", "Evidence report generated", "Model quality improved", "Shared progress updated"],
+    "readiness": "Research foundation"
+  },
+  {
+    "slug": "aiims-research",
+    "name": "AIIMS Research Workspace",
+    "status": "Research",
+    "description": "A research-led workspace for academic collaboration, model evidence, and readiness review.",
+    "members": [
+      { "name": "AIIMS Delhi", "role": "Research Lab" },
+      { "name": "University Imaging Group", "role": "University" },
+      { "name": "Clinical AI Fellows", "role": "Research Lab" }
+    ],
+    "models": [
+      { "name": "Chest X-Ray Foundation Model", "evidence": "Available", "explainability": "Available", "privacyStrength": "High", "researchStatus": "Research review", "quality": "Stable" },
+      { "name": "Pneumonia Detection v1.4", "evidence": "Available", "explainability": "Available", "privacyStrength": "High", "researchStatus": "Research-only", "quality": "Improving" }
+    ],
+    "collaborations": [
+      { "title": "Academic model review", "description": "Researchers compare evidence reports and limitations across participating institutions.", "activity": "Research update completed" },
+      { "title": "Readiness discussion", "description": "Teams document privacy, evidence, and clinical validation gaps before product claims.", "activity": "Readiness notes updated" }
+    ],
+    "evidenceReports": 5,
+    "privacyStatus": "Privacy-preserving collaboration",
+    "timeline": ["AIIMS Research Workspace created", "University reviewer added evidence notes", "Research update completed", "Decision threshold limitation documented"],
+    "readiness": "Research-only"
+  },
+  {
+    "slug": "fortis-network",
+    "name": "Fortis Network",
+    "status": "Healthy",
+    "description": "A multi-hospital workspace focused on shared evidence, privacy readiness, and collaboration health.",
+    "members": [
+      { "name": "Fortis Gurgaon", "role": "Hospital" },
+      { "name": "Fortis Mumbai", "role": "Hospital" },
+      { "name": "HealthAI Startup Partner", "role": "Startup Partner" }
+    ],
+    "models": [
+      { "name": "Retina Screening v2", "evidence": "Pending", "explainability": "Available", "privacyStrength": "High", "researchStatus": "Experimental", "quality": "Early" },
+      { "name": "Pneumonia Detection v1.4", "evidence": "Available", "explainability": "Available", "privacyStrength": "High", "researchStatus": "Research review", "quality": "Improving" }
+    ],
+    "collaborations": [
+      { "title": "Hospital network participation", "description": "Partner sites contribute to shared model review while data remains local.", "activity": "Contribution activity updated" },
+      { "title": "Evidence generation pilot", "description": "Administrators review evidence reports and privacy status before broader rollout discussions.", "activity": "Evidence report generated" }
+    ],
+    "evidenceReports": 6,
+    "privacyStatus": "High privacy strength",
+    "timeline": ["Fortis Network opened", "Startup partner added explainability review", "Evidence report generated", "Collaboration health improved"],
+    "readiness": "Experimental"
+  },
+  {
+    "slug": "mayo-collaborative-lab",
+    "name": "Mayo Collaborative Lab",
+    "status": "Experimental",
+    "description": "A collaborative lab space for early model review, explanation evidence, and readiness exploration.",
+    "members": [
+      { "name": "Mayo Research Group", "role": "Research Lab" },
+      { "name": "Clinical Imaging University", "role": "University" },
+      { "name": "CareAI Studio", "role": "Startup Partner" }
+    ],
+    "models": [
+      { "name": "Brain MRI Classifier", "evidence": "Pending", "explainability": "Planned", "privacyStrength": "Institution-controlled", "researchStatus": "Early research", "quality": "Pending" },
+      { "name": "Chest X-Ray Foundation Model", "evidence": "Available", "explainability": "Available", "privacyStrength": "High", "researchStatus": "Research foundation", "quality": "Stable" }
+    ],
+    "collaborations": [
+      { "title": "Early research partnership", "description": "Teams explore shared model review patterns before clinical or deployment claims.", "activity": "Shared progress updated" },
+      { "title": "Evidence review preparation", "description": "Researchers prepare evidence reports for future institutional review.", "activity": "Readiness status updated" }
+    ],
+    "evidenceReports": 4,
+    "privacyStatus": "Institution-controlled",
+    "timeline": ["Collaborative lab proposed", "Model registry created", "Evidence review prepared", "Shared progress updated"],
+    "readiness": "Research foundation"
+  }
+]

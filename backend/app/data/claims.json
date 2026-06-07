@@ -1,0 +1,22 @@
+{
+  "claims": [
+    "MedX is a product platform MVP for collaborative healthcare AI workflows.",
+    "MedX can display imported FedMed research artifacts and benchmark summaries.",
+    "MedX can organize simulated workspaces, models, privacy status, evidence, explainability, and model health views.",
+    "MedX is designed around the principle that patient data should remain inside participating institutions."
+  ],
+  "nonClaims": [
+    "MedX is not diagnostic software.",
+    "MedX is not a production clinical deployment.",
+    "MedX is not HIPAA or GDPR certified.",
+    "MedX is not regulatory monitoring.",
+    "MedX is not patient safety certification.",
+    "MedX is not a replacement for medical review or clinical governance."
+  ],
+  "boundaries": [
+    { "title": "Clinical boundaries", "description": "Current pages support product storytelling and review workflows only. They do not provide clinical decisions, diagnosis, treatment recommendations, or patient safety assurance." },
+    { "title": "Research boundaries", "description": "FedMed artifacts are research evidence. Benchmark results are not clinical validation and must be read with the documented limitations." },
+    { "title": "Compliance boundaries", "description": "Compliance surfaces track gaps and readiness questions. They do not certify HIPAA, GDPR, audit readiness, security controls, or legal compliance." },
+    { "title": "Demo boundaries", "description": "Workspaces, hospital network, explainability, and monitoring surfaces use simulated product data unless an imported artifact explicitly says otherwise." }
+  ]
+}

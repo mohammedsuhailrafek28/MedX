@@ -1,0 +1,22 @@
+[
+  {
+    "slug": "pneumonia-detection-v1-4",
+    "modelName": "Pneumonia Detection v1.4",
+    "monitoringDemo": {
+      "status": "Monitoring",
+      "overallHealth": "Stable with warnings",
+      "lastChecked": "Demo timestamp: 2026-06-06 23:20 IST",
+      "healthStatus": "Monitoring",
+      "driftSignals": ["Data distribution shift", "Performance trend", "Institution variation", "Prediction confidence drift", "Explainability consistency"],
+      "institutionDrift": [
+        { "institution": "Apollo Chennai", "driftPercentage": 8, "severity": "Low", "recommendation": "Continue routine evidence review." },
+        { "institution": "Apollo Hyderabad", "driftPercentage": 18, "severity": "Moderate", "recommendation": "Review new incoming data before next model update." },
+        { "institution": "AIIMS Delhi", "driftPercentage": 12, "severity": "Moderate", "recommendation": "Compare recent cases against the last stable version." },
+        { "institution": "Fortis Mumbai", "driftPercentage": 24, "severity": "High", "recommendation": "Escalate for human review and generate an evidence report." }
+      ],
+      "timeline": ["Distribution shift detected", "Evidence report generated", "Human review recommended", "Model update scheduled"],
+      "suggestedActions": ["Review recent institution data", "Generate evidence report", "Compare against last stable version", "Schedule retraining", "Escalate for human review"]
+    },
+    "claimBoundaries": ["Not live clinical monitoring", "Not patient safety certification", "Not regulatory monitoring", "Not a replacement for human review"]
+  }
+]

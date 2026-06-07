@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ApiStatusIndicator } from "@/components/ApiStatusIndicator";
 import { Badge } from "@/components/Badge";
 import { MotionCard } from "@/components/MotionCard";
 import { ProductPageShell } from "@/components/ProductPageShell";
+import { medxApi, withApiFallback, type ApiModelHealthSurface } from "@/lib/api";
 import { getModel, models, type DriftSeverity, type ModelHealthSignal } from "@/lib/product-platform";
 
 export function generateStaticParams() {
@@ -17,7 +19,20 @@ export default async function ModelMonitoringPage({ params }: { params: Promise<
     notFound();
   }
 
-  const monitoring = model.monitoringDemo;
+  const fallbackHealth: ApiModelHealthSurface = {
+    slug: model.slug,
+    modelName: model.name,
+    monitoringDemo: model.monitoringDemo,
+    claimBoundaries: [
+      "Not live clinical monitoring",
+      "Not patient safety certification",
+      "Not regulatory monitoring",
+      "Not a replacement for human review"
+    ]
+  };
+  const healthResult = await withApiFallback(() => medxApi.modelHealth(model.slug), fallbackHealth);
+  const healthSurface = healthResult.data;
+  const monitoring = healthSurface.monitoringDemo;
 
   return (
     <ProductPageShell>
@@ -38,12 +53,15 @@ export default async function ModelMonitoringPage({ params }: { params: Promise<
             Healthcare data changes as hospitals, scanners, patient populations, and workflows change. MedX
             models that risk surface as health signals, evidence reports, and human review recommendations.
           </p>
+          <div className="mt-5">
+            <ApiStatusIndicator status={healthResult.status} error={healthResult.error?.message ?? null} />
+          </div>
         </div>
 
         <MotionCard className="border-med-blue/25">
           <p className="eyebrow">Health Overview</p>
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
-            <Signal label="Model" value={model.name} />
+            <Signal label="Model" value={healthSurface.modelName} />
             <Signal label="Status" value={monitoring.status} />
             <Signal label="Overall health" value={monitoring.overallHealth} />
             <Signal label="Last checked" value={monitoring.lastChecked} />
@@ -137,12 +155,7 @@ export default async function ModelMonitoringPage({ params }: { params: Promise<
         <Badge tone="amber">Claim boundary</Badge>
         <h2 className="mt-4 text-3xl font-black text-white">Demonstration monitoring only</h2>
         <div className="mt-6 grid gap-4 md:grid-cols-2">
-          {[
-            "Not live clinical monitoring",
-            "Not patient safety certification",
-            "Not regulatory monitoring",
-            "Not a replacement for human review"
-          ].map((boundary) => (
+          {healthSurface.claimBoundaries.map((boundary) => (
             <div key={boundary} className="rounded-2xl border border-white/10 bg-night/35 p-4">
               <p className="font-black text-white">{boundary}</p>
             </div>

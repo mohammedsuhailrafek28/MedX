@@ -7,10 +7,15 @@ name = "medx-platform-foundation"
 version = "0.1.0"
 description = "Product foundation for a privacy-preserving healthcare AI operating system."
 requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.101",
+  "pydantic>=2",
+  "uvicorn>=0.23"
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.pytest.ini_options]
-pythonpath = ["src"]
+pythonpath = ["src", "."]
 testpaths = ["tests"]

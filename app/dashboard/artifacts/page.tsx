@@ -1,9 +1,13 @@
+import { ApiStatusIndicator } from "@/components/ApiStatusIndicator";
 import { ArtifactExplorerClient } from "@/components/ArtifactExplorerClient";
 import { PageHeader } from "@/components/PageHeader";
+import { medxApi, withApiFallback } from "@/lib/api";
 import { loadFedMedEvidence } from "@/lib/fedmed-artifacts";
 
-export default function ArtifactsPage() {
+export default async function ArtifactsPage() {
   const evidence = loadFedMedEvidence();
+  const artifactResult = await withApiFallback(() => medxApi.artifacts(), evidence.reports);
+  const artifacts = artifactResult.data;
 
   return (
     <>
@@ -13,7 +17,10 @@ export default function ArtifactsPage() {
         description="Imported FedMed Markdown reports are listed from data/fedmed with availability and excerpts."
         badge="Research artifacts only"
       />
-      <ArtifactExplorerClient artifacts={evidence.reports} />
+      <div className="mb-5">
+        <ApiStatusIndicator status={artifactResult.status} error={artifactResult.error?.message ?? null} />
+      </div>
+      <ArtifactExplorerClient artifacts={artifacts} />
     </>
   );
 }

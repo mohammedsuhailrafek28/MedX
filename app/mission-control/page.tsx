@@ -1,8 +1,10 @@
 import Link from "next/link";
+import { ApiStatusIndicator } from "@/components/ApiStatusIndicator";
 import { Badge } from "@/components/Badge";
 import { HospitalNetworkMap } from "@/components/HospitalNetworkMap";
 import { MotionCard } from "@/components/MotionCard";
 import { ProductPageShell } from "@/components/ProductPageShell";
+import { medxApi, toMissionControlSummaryCards, withApiFallback, type ApiMissionControlSummary } from "@/lib/api";
 import { loadFedMedEvidence } from "@/lib/fedmed-artifacts";
 import {
   buildMissionControlSummary,
@@ -12,19 +14,20 @@ import {
   researcherFlow
 } from "@/lib/product-platform";
 
-const operationsModels = models.slice(0, 3);
-
-export default function MissionControlPage() {
-  const summary = buildMissionControlSummary();
+export default async function MissionControlPage() {
+  const staticSummary = buildMissionControlSummary();
+  const fallbackSummary: ApiMissionControlSummary = {
+    ...staticSummary,
+    claimBoundary: "Research prototype only; not diagnostic software, clinical deployment, compliance certification, or regulatory monitoring."
+  };
+  const [summaryResult, modelResult] = await Promise.all([
+    withApiFallback(() => medxApi.missionControlSummary(), fallbackSummary),
+    withApiFallback(() => medxApi.models(), models)
+  ]);
+  const summary = summaryResult.data;
+  const operationsModels = modelResult.data.slice(0, 3);
   const evidence = loadFedMedEvidence();
-  const networkOverview = [
-    ["Active institutions", String(summary.activeInstitutions)],
-    ["Collaborative workspaces", String(summary.collaborativeWorkspaces)],
-    ["Shared models", String(summary.sharedModels)],
-    ["Evidence reports", String(summary.evidenceReports)],
-    ["Models under monitoring", String(summary.modelsUnderMonitoring)],
-    ["Privacy status", summary.privacyStatus]
-  ];
+  const networkOverview = toMissionControlSummaryCards(summary);
   const importStatus = [
     ["Source", evidence.importStatus.source],
     ["Last import", evidence.importStatus.lastImport ?? "Unavailable"],
@@ -65,6 +68,9 @@ export default function MissionControlPage() {
             <Badge tone="amber">Privacy tracked</Badge>
             <Badge tone="rose">Human review required</Badge>
             <Badge tone="neutral">Simulated product data</Badge>
+          </div>
+          <div className="mt-5">
+            <ApiStatusIndicator status={summaryResult.status} error={summaryResult.error?.message ?? modelResult.error?.message ?? null} />
           </div>
         </div>
         <MotionCard className="border-med-mint/25">
