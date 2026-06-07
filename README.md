@@ -1,148 +1,200 @@
 # MedX
 
-MedX is a product-level platform foundation for a Privacy-Preserving Healthcare AI Operating System.
+**Collaborative Healthcare AI Without Sharing Patient Data**
 
-FedMed remains the separate research-grade federated healthcare AI engine. MedX is the product and platform layer around that proof: Mission Control, workspaces, model registry, privacy center, evidence surfaces, explainability demos, monitoring demos, and research artifact explorer.
+![MedX Mission Control](assets/screenshots/mission-control.png)
 
-## MVP Scope
+![Next.js](https://img.shields.io/badge/Next.js-15-black)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-blue)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-38bdf8)
+![Framer Motion](https://img.shields.io/badge/Framer_Motion-UI-70e0ca)
+![Python](https://img.shields.io/badge/Python-Tests-3776ab)
+![Federated Learning](https://img.shields.io/badge/Federated_Learning-FedMed-70e0ca)
+![Research Prototype](https://img.shields.io/badge/Status-Research_Prototype-f0b968)
 
-- Next.js App Router frontend shell
-- Product landing page for collaborative healthcare AI
-- Product IA for workspaces, models, collaborations, privacy, evidence, research, and settings
-- Mission Control as the primary operating center
-- Lightweight dashboard access hub for technical and research surfaces
-- FedMed Results Viewer route for exported benchmark artifacts
-- Compliance Gap Tracker route for HIPAA, GDPR, clinical validation, audit trail, and security gaps
-- Research Artifact Explorer route for benchmark reports, calibration analysis, healthcare readiness gap analysis, and development diary
-- Tailwind-based healthcare AI design system with cards, badges, and status indicators
-- Python product contracts for roles, modules, compliance gaps, artifacts, and FedMed artifact loading
+## What is MedX?
 
-## FedMed Boundary
+MedX is a collaborative healthcare AI operating system that enables institutions to build and improve AI together without centralizing patient data.
 
-MedX does not copy FedMed code. The current integration boundary reads exported FedMed artifact summaries through `src/medx/integrations/fedmed.py`.
+It is the product layer around privacy-preserving healthcare AI collaboration: workspaces, model cards, evidence reports, privacy status, explainability demos, model health views, and clear claim boundaries.
 
-Expected future artifacts include benchmark summaries, result tables, calibration analysis, readiness reports, and development diary exports.
+## Why MedX Exists
 
-## Import FedMed Artifacts
+Healthcare data is fragmented across hospitals, labs, and research groups. Institutions cannot easily share patient data, yet useful healthcare AI needs diverse evidence, privacy controls, explainability, and human review.
 
-MedX reads local copies of exported FedMed artifacts from `data/fedmed/`.
+MedX exists to make that collaboration understandable. It creates a product layer where healthcare teams can see what is being built, what evidence exists, what privacy boundaries apply, and what cannot yet be claimed.
 
-```powershell
-npm run import:fedmed
-```
+## Product Experience
 
-To import from another FedMed checkout:
+### Landing Page
 
-```powershell
-$env:FEDMED_REPO_PATH="C:\path\to\FedMed"
-npm run import:fedmed
-```
+![Landing Page](assets/screenshots/landing-page.png)
 
-The dashboard treats these as research artifacts only. Missing artifacts are shown as unavailable instead of estimated.
+### Mission Control
 
-## Non-Claims
+![Mission Control](assets/screenshots/mission-control.png)
 
-MedX is not production-ready. MedX is not HIPAA compliant, GDPR compliant, clinically validated, cleared for clinical deployment, or diagnostic software.
+### Workspaces
 
-FedMed benchmark results shown in MedX must be presented as research benchmarks, not clinical validation.
+![Workspaces](assets/screenshots/workspaces.png)
 
-See `/claims` for the single source of truth on product, clinical, research, compliance, and demo boundaries.
+### Models
 
-## Repository Layout
+![Models](assets/screenshots/models.png)
+
+### Hospital Network
+
+![Hospital Network](assets/screenshots/hospital-network.png)
+
+### Privacy Center
+
+![Privacy Center](assets/screenshots/privacy-center.png)
+
+### Research Hub
+
+![Research Hub](assets/screenshots/research-hub.png)
+
+### Claims
+
+![Claims Page](assets/screenshots/claims-page.png)
+
+## Core Capabilities
+
+- Mission Control
+- Workspaces
+- Hospital Network
+- Model Registry
+- Privacy Center
+- Explainability
+- Model Monitoring
+- Evidence Reports
+- Research Hub
+- Claims & Boundaries
+
+## FedMed Research Foundation
+
+FedMed is the independent research engine behind MedX.
+
+FedMed provides:
+
+- Federated learning
+- FedAvg / FedProx
+- Differential Privacy
+- Grad-CAM explainability
+- ChestMNIST benchmark evidence
+- Calibration and metric analysis
+- Healthcare readiness gap analysis
+
+FedMed repository: [github.com/mohammedsuhailrafek28/FedMed](https://github.com/mohammedsuhailrafek28/FedMed)
+
+## Architecture
 
 ```text
-apps/
-  dashboard/README.md
-  landing/README.md
-app/
-  mission-control/
-  claims/
-  workspaces/
-  models/
-  collaborations/
-  privacy-center/
-  evidence/
-  research/
-  settings/
-  dashboard/
-    artifacts/
-    compliance/
-    fedmed/
-    settings/
-  page.tsx
-components/
-docs/
-  ARCHITECTURE.md
-  MEDX_PRODUCT_STRATEGY.md
-  ROADMAP.md
-src/
-  medx/
-    artifacts.py
-    compliance.py
-    integrations/
-      fedmed.py
-    modules/
-      catalog.py
-    roles.py
-tests/
+MedX Platform
+  |
+  v
+Product Operating Layer
+  |
+  v
+FedMed Research Engine
+  |
+  v
+Evidence Reports
 ```
 
-## Product Routes
+MedX does not copy FedMed code. It treats FedMed as a separate research foundation and imports exported research artifacts through a product boundary.
+
+## Demo Flows
+
+Hospital Admin Flow:
 
 ```text
-/                         Home
-/mission-control          Primary MedX operating center
-/workspaces               Hospital/research workspaces
-/models                   Model registry
-/collaborations           Institution collaborations
-/privacy-center           Plain-language privacy center
-/evidence                 Executive evidence overview
-/research                 Research Hub powered by FedMed
-/claims                   Claims and boundaries
-/settings                 Platform settings placeholder
-/dashboard                Technical access hub
-/dashboard/fedmed         FedMed benchmark viewer
-/dashboard/artifacts      Research artifact explorer
-/dashboard/artifacts/[slug]
+Landing -> Mission Control -> Workspace -> Model -> Privacy Center -> Evidence -> Claims
 ```
+
+Researcher Flow:
+
+```text
+Research Hub -> Experiment Workspace -> Benchmark Viewer -> Artifact Explorer -> Gap Analysis
+```
+
+## Claims & Boundaries
+
+MedX is intentionally honest about what it is and is not.
+
+- Research prototype
+- Not diagnostic software
+- Not clinical deployment
+- Not HIPAA/GDPR certified
+- Not a replacement for medical review
+
+Benchmark results and evidence reports are research artifacts. They are not clinical validation.
+
+## Tech Stack
+
+Frontend:
+
+- Next.js
+- TypeScript
+- Tailwind CSS
+- Framer Motion
+
+Research foundation:
+
+- Python
+- PyTorch
+- Flower
+- Opacus
+- Grad-CAM
+- ChestMNIST
+
+Backend branch:
+
+- A FastAPI read-only platform layer exists on the `fullstack-platform` branch.
 
 ## Run Locally
 
-Install frontend dependencies:
-
-```powershell
+```bash
 npm install
-```
-
-Run the Next.js app:
-
-```powershell
 npm run dev
 ```
 
-Run Python product-contract tests:
+Run frontend tests:
 
-```powershell
-python -m pytest
+```bash
+npm test
 ```
 
-Build the frontend:
+Build the app:
 
-```powershell
+```bash
 npm run build
 ```
 
-## Screenshots
+Run Python tests:
 
-Screenshots should be captured after each presentation-ready UI milestone.
+```bash
+python -m pytest
+```
 
-- Landing: `docs/screenshots/landing.png`
-- Mission Control: `docs/screenshots/mission-control.png`
-- Hospital Network: `docs/screenshots/hospital-network.png`
-- Privacy Center: `docs/screenshots/privacy-center.png`
-- Model Registry: `docs/screenshots/model-registry.png`
-- Explainability: `docs/screenshots/explainability.png`
-- Monitoring: `docs/screenshots/monitoring.png`
-- Research Hub: `docs/screenshots/research-hub.png`
-- FedMed Evidence: `docs/screenshots/fedmed-evidence.png`
-- Artifact Explorer: `docs/screenshots/artifact-explorer.png`
+## Repository Branches
+
+`main`  
+Stable polished MedX product MVP.
+
+`presentation-assets`  
+README, screenshots, GIFs, and demo materials.
+
+`fullstack-platform`  
+FastAPI backend/API-backed evolution branch.
+
+## Future Roadmap
+
+- Backend integration
+- Database
+- Authentication
+- Workspace creation
+- Model registry persistence
+- Real artifact refresh lifecycle
+- Clinical validation path
+
