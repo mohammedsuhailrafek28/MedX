@@ -16,13 +16,15 @@ export default function ModelsPage() {
         privacy strength, readiness, version, and progress.
       </p>
 
-      <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-6">
+      <div className="mt-10 overflow-hidden rounded-lg border border-white/10 bg-white/[0.035]">
+        <div className="grid divide-y divide-white/10 md:grid-cols-2 md:divide-x md:divide-y-0 xl:grid-cols-6">
         {modelRegistryMetrics.map(([label, value]) => (
-          <MotionCard key={label}>
+          <div key={label} className="p-5">
             <p className="text-sm text-white/55">{label}</p>
             <p className="mt-3 text-3xl font-black">{value}</p>
-          </MotionCard>
+          </div>
         ))}
+        </div>
       </div>
 
       <div className="mt-10 grid gap-5 lg:grid-cols-2">
@@ -34,7 +36,7 @@ export default function ModelsPage() {
             </div>
             <h2 className="mt-4 text-3xl font-black">{model.name}</h2>
             <p className="mt-3 leading-7 text-white/68">{model.overview}</p>
-            <dl className="mt-5 grid gap-3 text-sm text-white/70 sm:grid-cols-2">
+            <dl className="mt-5 overflow-hidden rounded-lg border border-white/10 bg-white/[0.035] text-sm text-white/70">
               <Row label="Evidence" value={model.evidence} />
               <Row label="Explainability" value={model.explainability} />
               <Row label="Privacy Strength" value={model.privacyStrength} />
@@ -64,9 +66,9 @@ function toneForHealth(status: ModelHealth) {
 
 function Row({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-lg border border-white/10 bg-white/5 p-3">
+    <div className="flex items-center justify-between gap-4 border-b border-white/10 p-3 last:border-b-0">
       <dt className="text-white/50">{label}</dt>
-      <dd className="mt-1 font-bold text-white">{value}</dd>
+      <dd className="text-right font-bold text-white">{value}</dd>
     </div>
   );
 }

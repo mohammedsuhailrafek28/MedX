@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Badge } from "@/components/Badge";
-import { MotionCard } from "@/components/MotionCard";
 import { ProductPageShell } from "@/components/ProductPageShell";
 
 const researchLinks = [
@@ -51,16 +50,21 @@ export default function ResearchHubPage() {
         </p>
       </div>
 
-      <div className="mt-10 grid gap-5 lg:grid-cols-2">
+      <div className="mt-10 overflow-hidden rounded-lg border border-white/10 bg-white/[0.035]">
         {researchLinks.map((link) => (
-          <MotionCard key={link.href}>
-            <Badge tone="blue">Research evidence</Badge>
-            <h2 className="mt-4 text-2xl font-black">{link.title}</h2>
-            <p className="mt-3 leading-7 text-white/68">{link.description}</p>
-            <Link href={link.href} className="mt-5 inline-flex rounded-lg bg-med-mint px-4 py-2 text-sm font-black text-night">
+          <div
+            key={link.href}
+            className="grid gap-4 border-b border-white/10 p-5 last:border-b-0 md:grid-cols-[0.36fr_1fr_auto] md:items-center md:p-6"
+          >
+            <div>
+              <Badge tone="blue">Research evidence</Badge>
+              <h2 className="mt-3 text-2xl font-black">{link.title}</h2>
+            </div>
+            <p className="leading-7 text-white/68">{link.description}</p>
+            <Link href={link.href} className="inline-flex rounded-lg bg-med-mint px-4 py-2 text-sm font-black text-night">
               Open
             </Link>
-          </MotionCard>
+          </div>
         ))}
       </div>
     </ProductPageShell>

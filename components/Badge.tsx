@@ -13,7 +13,9 @@ const tones = {
 
 export function Badge({ children, tone = "neutral" }: BadgeProps) {
   return (
-    <span className={`inline-flex min-h-7 items-center rounded-full border px-3 py-1 text-xs font-bold ${tones[tone]}`}>
+    <span
+      className={`inline-flex min-h-7 max-w-full items-center rounded-full border px-3 py-1 text-xs font-bold leading-5 break-words ${tones[tone]}`}
+    >
       {children}
     </span>
   );
