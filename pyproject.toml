@@ -7,6 +7,15 @@ name = "medx-platform-foundation"
 version = "0.1.0"
 description = "Product foundation for a privacy-preserving healthcare AI operating system."
 requires-python = ">=3.11"
+dependencies = [
+  "alembic>=1.13",
+  "fastapi>=0.115",
+  "pydantic>=2",
+  "psycopg>=3.2",
+  "python-multipart>=0.0.9",
+  "sqlalchemy>=2.0",
+  "uvicorn>=0.30"
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]

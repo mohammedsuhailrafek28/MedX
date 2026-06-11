@@ -4,6 +4,11 @@ import { ProductPageShell } from "@/components/ProductPageShell";
 
 const researchLinks = [
   {
+    href: "/evidence/analyze",
+    title: "Evidence artifact analyzer",
+    description: "Upload or select an evidence report, parse real content, generate an evidence review, and create an action plan."
+  },
+  {
     href: "/research/workspace",
     title: "Experiment workspace",
     description: "Completed experiments, benchmark summary, evidence reports, and research limitations."

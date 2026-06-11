@@ -1,0 +1,119 @@
+# MedX Evidence Platform
+
+MedX can process evidence artifacts into deterministic reviews and action plans.
+
+This branch adds a PostgreSQL-backed FastAPI evidence platform. It remains a research and governance foundation, not clinical software.
+
+## Start PostgreSQL
+
+```bash
+docker compose up -d postgres
+```
+
+The local database uses:
+
+```text
+DATABASE_URL=postgresql+psycopg://postgres:password@localhost:5432/medx
+```
+
+## Run Migrations
+
+```bash
+set DATABASE_URL=postgresql+psycopg://postgres:password@localhost:5432/medx
+alembic upgrade head
+```
+
+PowerShell:
+
+```powershell
+$env:DATABASE_URL="postgresql+psycopg://postgres:password@localhost:5432/medx"
+alembic upgrade head
+```
+
+## Start Backend
+
+```bash
+uvicorn backend.app.main:app --reload --host 127.0.0.1 --port 8000
+```
+
+On Windows, use the included runner so psycopg async sessions use a compatible event loop:
+
+```powershell
+$env:DATABASE_URL="postgresql+psycopg://postgres:password@localhost:5432/medx"
+python -m backend.app.run_server
+```
+
+Key endpoints:
+
+- `GET /health`
+- `POST /api/artifacts/upload`
+- `GET /api/artifacts`
+- `GET /api/artifacts/{artifact_id}`
+- `POST /api/artifacts/{artifact_id}/analyze`
+- `GET /api/evidence-reviews/{review_id}`
+- `POST /api/evidence-reviews/{review_id}/action-plan`
+- `GET /api/action-plans/{review_id}`
+
+## Verify Live Evidence Flow
+
+With `DATABASE_URL` pointing at a migrated PostgreSQL database:
+
+```powershell
+$env:DATABASE_URL="postgresql+psycopg://postgres:password@localhost:5432/medx"
+python scripts/verify_evidence_platform.py
+```
+
+This script exercises the FastAPI route handlers through ASGI and persists records to PostgreSQL:
+
+1. Health check.
+2. Upload sample ChestMNIST artifact.
+3. Analyze artifact.
+4. Fetch persisted artifact.
+5. Fetch persisted evidence review.
+6. Generate and fetch persisted action plan.
+
+## Start Frontend
+
+```bash
+npm install
+npm run dev
+```
+
+Open:
+
+```text
+http://localhost:3000/evidence/analyze
+```
+
+## Use `/evidence/analyze`
+
+You can either upload a `.md`, `.txt`, `.csv`, or `.json` artifact, or choose a sample FedMed artifact.
+
+The local frontend flow:
+
+1. Reads artifact text.
+2. Detects metrics, privacy signals, explainability signals, calibration limitations, and readiness boundaries.
+3. Generates a deterministic evidence review.
+4. Generates a deterministic action plan.
+
+No uploaded content is executed.
+
+## What Is Real
+
+- PostgreSQL schema for artifacts, evidence reviews, and action plans.
+- Alembic migrations for all three tables.
+- FastAPI upload, analysis, review, and action-plan endpoints.
+- Deterministic parser for `.md`, `.txt`, `.csv`, and `.json` artifacts.
+- Deterministic evidence-review rules.
+- Deterministic action-plan rules.
+- Sample artifact flow for judges and reviewers.
+
+## What Is Not Real
+
+- No authentication or accounts.
+- No RBAC or JWT.
+- No LLM or chatbot.
+- No clinical validation.
+- No HIPAA/GDPR compliance certification.
+- No production deployment readiness claim.
+- No real clinical prediction API.

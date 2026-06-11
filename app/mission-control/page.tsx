@@ -229,9 +229,12 @@ export default function MissionControlPage() {
             ))}
           </div>
           <Link
-            href="/research"
+            href="/evidence/analyze"
             className="mt-6 inline-flex min-h-11 items-center rounded-full border border-med-blue/35 bg-med-blue/10 px-5 text-sm font-black text-med-blue transition hover:border-med-blue/70 hover:bg-med-blue/15"
           >
+            Analyze Evidence Artifact
+          </Link>
+          <Link href="/research" className="mt-4 inline-flex text-sm font-black text-med-mint">
             Open Research Hub
           </Link>
         </MotionCard>

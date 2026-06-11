@@ -116,6 +116,14 @@ export default async function ModelDetailPage({ params }: { params: Promise<{ sl
 
       <section className="mt-14 grid gap-5 lg:grid-cols-2">
         <ActionCard
+          title="Evidence Artifact"
+          value="Parse and review evidence"
+          description="Open the evidence analyzer to process benchmark reports, metric notes, calibration analysis, or readiness gaps."
+          href="/evidence/analyze"
+          cta="Analyze Evidence Artifact"
+          tone="mint"
+        />
+        <ActionCard
           title="Explainability"
           value="Review support, not proof"
           description="Open a demonstration view showing how explanation evidence would support human review."
@@ -123,6 +131,9 @@ export default async function ModelDetailPage({ params }: { params: Promise<{ sl
           cta="View explainability demo"
           tone="mint"
         />
+      </section>
+
+      <section className="mt-5 grid gap-5 lg:grid-cols-2">
         <ActionCard
           title="Monitoring"
           value="Model health under review"

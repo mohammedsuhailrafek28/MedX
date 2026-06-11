@@ -22,7 +22,10 @@ export const navGroups = [
   },
   {
     label: "Science",
-    items: [{ href: "/research", label: "Research" }]
+    items: [
+      { href: "/research", label: "Research" },
+      { href: "/evidence/analyze", label: "Analyze" }
+    ]
   },
   {
     label: "Admin",

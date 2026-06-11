@@ -33,6 +33,20 @@ export function ArtifactExplorerClient({ artifacts }: { artifacts: ImportedRepor
         <FilterSelect label="Availability" value={availability} onChange={(value) => setAvailability(value as "all" | "available" | "missing")} options={["all", "available", "missing"]} />
       </div>
 
+      <div className="mb-6 rounded-lg border border-med-mint/25 bg-med-mint/10 p-5">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <Badge tone="mint">Evidence processing</Badge>
+            <p className="mt-3 max-w-3xl text-sm leading-6 text-white/68">
+              Turn imported or uploaded artifacts into deterministic evidence reviews and action plans.
+            </p>
+          </div>
+          <Link href="/evidence/analyze" className="inline-flex min-h-11 items-center rounded-lg bg-med-mint px-4 text-sm font-black text-night">
+            Analyze Evidence Artifact
+          </Link>
+        </div>
+      </div>
+
       {filtered.length ? (
         <div className="grid gap-5 lg:grid-cols-2">
           {filtered.map((artifact) => (
