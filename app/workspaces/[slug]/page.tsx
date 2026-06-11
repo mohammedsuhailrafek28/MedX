@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Badge } from "@/components/Badge";
 import { MotionCard } from "@/components/MotionCard";
 import { ProductPageShell } from "@/components/ProductPageShell";
+import { WorkspaceMonitor } from "@/components/WorkspaceMonitor";
 import { getWorkspace, workspaces } from "@/lib/product-platform";
 
 export function generateStaticParams() {
@@ -113,6 +114,8 @@ export default async function WorkspaceDetailPage({ params }: { params: Promise<
           ))}
         </div>
       </section>
+
+      <WorkspaceMonitor workspace={workspace} />
     </ProductPageShell>
   );
 }
