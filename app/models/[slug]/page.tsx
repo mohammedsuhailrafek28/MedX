@@ -233,6 +233,7 @@ function MetaRow({ label, value }: { label: string; value: string }) {
 function ownerForModel(slug: string) {
   const owners: Record<string, string> = {
     "pneumonia-detection-v1-4": "Apollo Workspace",
+    "pneumonia-detection-v1-5": "Apollo Collaborative Network",
     "chest-xray-foundation-model": "AIIMS Research Workspace",
     "retina-screening-v2": "Fortis Network",
     "brain-mri-foundation-model": "Mayo Collaborative Lab",

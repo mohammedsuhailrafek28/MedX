@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Badge } from "@/components/Badge";
 import { MotionCard } from "@/components/MotionCard";
 import { ProductPageShell } from "@/components/ProductPageShell";
+import { ResearchModelWizard } from "@/components/ResearchModelWizard";
 import { modelRegistryMetrics, models, type ModelHealth } from "@/lib/product-platform";
 
 export default function ModelsPage() {
@@ -15,6 +16,8 @@ export default function ModelsPage() {
         MedX presents models the way healthcare teams need to review them: quality, evidence, explainability,
         privacy strength, readiness, version, and progress.
       </p>
+
+      <ResearchModelWizard />
 
       <div className="mt-10 overflow-hidden rounded-lg border border-white/10 bg-white/[0.035]">
         <div className="grid divide-y divide-white/10 md:grid-cols-2 md:divide-x md:divide-y-0 xl:grid-cols-6">

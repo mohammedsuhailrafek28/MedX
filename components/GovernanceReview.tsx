@@ -581,10 +581,11 @@ function buildGovernanceReview(model: RegistryModel) {
   const explainabilityPass = model.explainability === "Available";
   const privacyPass = model.privacyStrength.toLowerCase().includes("high");
   const researchReady = evidencePass && explainabilityPass && privacyPass;
+  const confidence = model.qualityScore.endsWith("%") ? model.qualityScore : researchReady ? "84%" : "62%";
 
   return {
     overallStatus: researchReady ? "Research Ready" : "Research Review Required",
-    confidence: researchReady ? "84%" : "62%",
+    confidence,
     evidence: {
       value: evidencePass ? "Evidence Available" : "Evidence Pending",
       status: evidencePass ? "Pass" : "Requires Review",
@@ -648,12 +649,13 @@ function buildActionPlan(model: RegistryModel, review: GovernanceReportModel) {
 
 function computeRiskLevel(model: RegistryModel, review: GovernanceReportModel) {
   let riskScore = 0;
+  const confidenceValue = Number.parseInt(review.confidence, 10);
 
   if (model.status === "Experimental") riskScore += 1;
   if (model.status === "Research Only") riskScore += 2;
   if (model.evidence !== "Available") riskScore += 1;
   if (model.explainability !== "Available") riskScore += 1;
-  if (review.confidence !== "84%") riskScore += 1;
+  if (!Number.isNaN(confidenceValue) && confidenceValue < 70) riskScore += 1;
   riskScore += 1;
 
   if (riskScore >= 4) {

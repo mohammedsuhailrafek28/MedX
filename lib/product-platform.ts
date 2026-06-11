@@ -268,6 +268,7 @@ export type RegistryModel = {
   version: string;
   overview: string;
   readiness: string;
+  demoGenerated?: boolean;
   timeline: string[];
   explanationDemo: ExplainabilityDemo;
   monitoringDemo: ModelMonitoringDemo;
@@ -373,6 +374,89 @@ export const models: RegistryModel[] = [
         "Compare against last stable version",
         "Schedule retraining",
         "Escalate for human review"
+      ]
+    }
+  },
+  {
+    slug: "pneumonia-detection-v1-5",
+    name: "Pneumonia Detection v1.5",
+    status: "Experimental",
+    evidence: "Pending",
+    explainability: "Available",
+    privacyStrength: "High",
+    researchStatus: "Early Stage",
+    qualityScore: "72%",
+    lastUpdated: "2026-06-11",
+    version: "v1.5",
+    overview:
+      "A newly initialized chest X-ray research model profile for multi-institution collaboration and governance review.",
+    readiness: "Early Stage",
+    demoGenerated: true,
+    timeline: [
+      "Model profile initialized",
+      "Privacy layer prepared",
+      "Explainability modules registered",
+      "Evidence container created",
+      "Human review recommended"
+    ],
+    explanationDemo: {
+      prediction: "Pneumonia research signal pending review",
+      confidence: "72%",
+      status: "Demonstration only",
+      highlightedRegion: "Chest X-ray region pending technical review",
+      evidenceReport: "Evidence container created; benchmark evidence pending",
+      privacyStatus: "Standard federated learning; raw data movement not indicated"
+    },
+    monitoringDemo: {
+      status: "Monitoring",
+      overallHealth: "Healthy research profile",
+      lastChecked: "Demo timestamp: 2026-06-11 00:00 IST",
+      healthStatus: "Stable",
+      driftSignals: [
+        "Evidence container status",
+        "Privacy layer status",
+        "Explainability module registration",
+        "Institution collaboration readiness",
+        "Human review status"
+      ],
+      institutionDrift: [
+        {
+          institution: "Apollo Chennai",
+          driftPercentage: 6,
+          severity: "Low",
+          recommendation: "Proceed with technical review before evidence claims."
+        },
+        {
+          institution: "Apollo Hyderabad",
+          driftPercentage: 7,
+          severity: "Low",
+          recommendation: "Attach validation artifacts before readiness advancement."
+        },
+        {
+          institution: "Apollo Delhi",
+          driftPercentage: 5,
+          severity: "Low",
+          recommendation: "Confirm local review workflow."
+        },
+        {
+          institution: "Fortis Mumbai",
+          driftPercentage: 8,
+          severity: "Low",
+          recommendation: "Prepare cross-institution evidence package."
+        }
+      ],
+      timeline: [
+        "Workspace initialized",
+        "Privacy layer prepared",
+        "Explainability modules registered",
+        "Human review recommended"
+      ],
+      suggestedActions: [
+        "Perform independent validation",
+        "Run calibration study",
+        "Document privacy workflow",
+        "Schedule clinician review",
+        "Generate evidence package"
       ]
     }
   },
@@ -697,10 +781,11 @@ export function classifyDriftSeverity(driftPercentage: number): DriftSeverity {
 }
 
 export function buildModelHealthSummary(sourceModels = models) {
-  const monitored = sourceModels.filter((model) => model.monitoringDemo.healthStatus !== "Research Only");
-  const stable = sourceModels.filter((model) => model.monitoringDemo.healthStatus === "Stable").length;
-  const needingReview = sourceModels.filter((model) => model.monitoringDemo.healthStatus === "Needs Review").length;
-  const driftSignals = sourceModels.reduce(
+  const summaryModels = sourceModels.filter((model) => !model.demoGenerated);
+  const monitored = summaryModels.filter((model) => model.monitoringDemo.healthStatus !== "Research Only");
+  const stable = summaryModels.filter((model) => model.monitoringDemo.healthStatus === "Stable").length;
+  const needingReview = summaryModels.filter((model) => model.monitoringDemo.healthStatus === "Needs Review").length;
+  const driftSignals = summaryModels.reduce(
     (total, model) =>
       total +
       model.monitoringDemo.institutionDrift.filter((institution) => institution.severity !== "Low").length,
