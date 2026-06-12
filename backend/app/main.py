@@ -11,9 +11,11 @@ if sys.platform.startswith("win"):
 from backend.app.db import get_session
 from backend.app.repositories.action_plan_repository import ActionPlanRepository
 from backend.app.repositories.artifact_repository import ArtifactRepository
+from backend.app.repositories.history_repository import EvidenceHistoryRepository
 from backend.app.repositories.review_repository import EvidenceReviewRepository
 from backend.app.schemas.action_plan import ActionPlanRead
 from backend.app.schemas.artifact import ArtifactRead
+from backend.app.schemas.evidence_history import EvidenceHistoryItem
 from backend.app.schemas.evidence_review import EvidenceReviewRead
 from backend.app.services.action_planner import generate_action_plan
 from backend.app.services.artifact_parser import parse_artifact_text
@@ -106,3 +108,8 @@ async def create_action_plan(review_id: int, session: AsyncSession = Depends(get
 @app.get("/api/action-plans/{review_id}", response_model=list[ActionPlanRead])
 async def list_action_plans(review_id: int, session: AsyncSession = Depends(get_session)):
     return await ActionPlanRepository(session).list_for_review(review_id)
+
+
+@app.get("/api/evidence-history", response_model=list[EvidenceHistoryItem])
+async def list_evidence_history(session: AsyncSession = Depends(get_session)):
+    return await EvidenceHistoryRepository(session).list()

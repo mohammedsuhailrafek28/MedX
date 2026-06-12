@@ -32,6 +32,7 @@ async def main() -> None:
         fetched_artifact = (await client.get(f"/api/artifacts/{artifact['id']}")).json()
         fetched_review = (await client.get(f"/api/evidence-reviews/{review['id']}")).json()
         fetched_plan = (await client.get(f"/api/action-plans/{review['id']}")).json()
+        history = (await client.get("/api/evidence-history")).json()
 
     print(
         json.dumps(
@@ -47,6 +48,8 @@ async def main() -> None:
                 "deployment_readiness": fetched_review["deployment_readiness"],
                 "action_plan_count": len(fetched_plan),
                 "first_action": fetched_plan[0]["title"],
+                "history_count": len(history),
+                "latest_history_review": history[0]["review_id"] if history else None,
             },
             indent=2,
         )

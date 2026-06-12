@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { Badge } from "@/components/Badge";
+import { FlowStrip } from "@/components/FlowStrip";
 import type { Workspace } from "@/lib/product-platform";
 
 type WorkspaceMonitorProps = {
@@ -148,6 +149,7 @@ export function WorkspaceMonitor({ workspace }: WorkspaceMonitorProps) {
           <div className="flex flex-wrap gap-2">
             <Badge tone="blue">Workspace Monitor</Badge>
             <Badge tone="neutral">Deterministic disruption simulation</Badge>
+            <Badge tone="amber">Human Review Required</Badge>
           </div>
           <h2 className="mt-4 text-3xl font-black text-white">Detect, evaluate, respond, and escalate.</h2>
           <p className="mt-3 max-w-3xl text-sm leading-6 text-white/68">
@@ -157,6 +159,7 @@ export function WorkspaceMonitor({ workspace }: WorkspaceMonitorProps) {
         </div>
 
         <div className="rounded-lg border border-white/10 bg-night/45 p-4">
+          <FlowStrip steps={["Disruption", "Monitor", "Mitigation"]} tone="blue" />
           <div className="grid gap-3 sm:grid-cols-3">
             <MonitorMetric label="Workspace Health" value={String(health)} tone={riskTone(risk)} />
             <MonitorMetric label="Status" value={status} tone={health >= 90 ? "mint" : health >= 75 ? "amber" : "rose"} />
@@ -366,4 +369,3 @@ function toneText(tone: "mint" | "amber" | "rose") {
   if (tone === "amber") return "text-med-amber";
   return "text-med-mint";
 }
-

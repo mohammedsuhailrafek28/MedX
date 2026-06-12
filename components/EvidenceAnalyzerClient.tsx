@@ -1,7 +1,9 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import { Badge } from "@/components/Badge";
+import { FlowStrip } from "@/components/FlowStrip";
 import { MotionCard } from "@/components/MotionCard";
 import {
   analyzeEvidenceSignals,
@@ -24,12 +26,18 @@ type AnalysisState = {
   signals: ParsedEvidenceSignals;
   review: EvidenceReviewResult | null;
   plan: ActionPlanTask[];
+  liveArtifactId?: number;
+  liveReviewId?: number;
+  persistenceStatus?: "idle" | "persisting" | "persisted" | "unavailable";
 };
+
+const apiBase = process.env.NEXT_PUBLIC_MEDX_API_URL ?? "http://127.0.0.1:8000";
 
 export function EvidenceAnalyzerClient({ samples }: { samples: SampleArtifact[] }) {
   const [selectedSample, setSelectedSample] = useState(samples[0]?.filename ?? "");
   const [analysis, setAnalysis] = useState<AnalysisState | null>(null);
   const [error, setError] = useState("");
+  const [processingStage, setProcessingStage] = useState("");
 
   const selected = useMemo(
     () => samples.find((sample) => sample.filename === selectedSample) ?? samples[0],
@@ -39,7 +47,7 @@ export function EvidenceAnalyzerClient({ samples }: { samples: SampleArtifact[] 
   function analyzeContent(filename: string, content: string) {
     try {
       const signals = parseEvidenceContent(content, filename);
-      setAnalysis({ filename, content, signals, review: null, plan: [] });
+      setAnalysis({ filename, content, signals, review: null, plan: [], persistenceStatus: "idle" });
       setError("");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Unable to parse artifact.");
@@ -63,14 +71,58 @@ export function EvidenceAnalyzerClient({ samples }: { samples: SampleArtifact[] 
     analyzeContent(file.name, await file.text());
   }
 
-  function generateReview() {
+  async function generateReview() {
     if (!analysis) return;
-    setAnalysis({ ...analysis, review: analyzeEvidenceSignals(analysis.signals), plan: [] });
+    const review = analyzeEvidenceSignals(analysis.signals);
+    setProcessingStage("Analyzing artifact...");
+    setAnalysis({ ...analysis, review, plan: [], persistenceStatus: "persisting" });
+
+    try {
+      setProcessingStage("Persisting review...");
+      const form = new FormData();
+      form.append("file", new File([analysis.content], analysis.filename, { type: "text/plain" }));
+      const uploadResponse = await fetch(`${apiBase}/api/artifacts/upload`, { method: "POST", body: form });
+      if (!uploadResponse.ok) throw new Error("Upload failed");
+      const artifact = (await uploadResponse.json()) as { id: number };
+      const reviewResponse = await fetch(`${apiBase}/api/artifacts/${artifact.id}/analyze`, { method: "POST" });
+      if (!reviewResponse.ok) throw new Error("Analysis failed");
+      const persistedReview = (await reviewResponse.json()) as { id: number };
+      setAnalysis((current) =>
+        current
+          ? {
+              ...current,
+              review,
+              liveArtifactId: artifact.id,
+              liveReviewId: persistedReview.id,
+              persistenceStatus: "persisted"
+            }
+          : current
+      );
+    } catch {
+      setAnalysis((current) => (current ? { ...current, review, persistenceStatus: "unavailable" } : current));
+    } finally {
+      setProcessingStage("");
+    }
   }
 
-  function generatePlan() {
+  async function generatePlan() {
     if (!analysis?.review) return;
-    setAnalysis({ ...analysis, plan: generateEvidenceActionPlan(analysis.review) });
+    const plan = generateEvidenceActionPlan(analysis.review);
+    setProcessingStage("Planning actions...");
+    setAnalysis({ ...analysis, plan });
+
+    if (analysis.liveReviewId) {
+      try {
+        setProcessingStage("Persisting action plan...");
+        await fetch(`${apiBase}/api/evidence-reviews/${analysis.liveReviewId}/action-plan`, { method: "POST" });
+      } catch {
+        setError("Local action plan generated. Backend action-plan persistence is unavailable.");
+      } finally {
+        setProcessingStage("");
+      }
+    } else {
+      setProcessingStage("");
+    }
   }
 
   return (
@@ -78,6 +130,10 @@ export function EvidenceAnalyzerClient({ samples }: { samples: SampleArtifact[] 
       <section className="grid gap-5 lg:grid-cols-[0.95fr_1.05fr]">
         <MotionCard className="border-med-mint/25">
           <Badge tone="mint">Step 1</Badge>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <Badge tone="neutral">Demo Interaction</Badge>
+            <Badge tone="amber">Research Only</Badge>
+          </div>
           <h2 className="mt-4 text-3xl font-black text-white">Upload or choose a FedMed artifact.</h2>
           <p className="mt-3 text-sm leading-6 text-white/68">
             MedX treats artifacts as text, detects evidence signals, and never executes uploaded content.
@@ -128,6 +184,7 @@ export function EvidenceAnalyzerClient({ samples }: { samples: SampleArtifact[] 
 
       {analysis && (
         <>
+          <FlowStrip steps={["Artifact", "Parser", "Evidence Review"]} />
           <DetectedSignals analysis={analysis} />
           <section className="grid gap-5 lg:grid-cols-[0.8fr_1.2fr]">
             <MotionCard>
@@ -141,7 +198,7 @@ export function EvidenceAnalyzerClient({ samples }: { samples: SampleArtifact[] 
                 onClick={generateReview}
                 className="mt-5 inline-flex min-h-11 items-center rounded-lg bg-med-mint px-5 text-sm font-black text-night"
               >
-                Analyze Evidence
+                {processingStage || "Analyze Evidence"}
               </button>
             </MotionCard>
             {analysis.review ? <ReviewCard review={analysis.review} onGeneratePlan={generatePlan} /> : <EmptyState label="Evidence review pending" />}
@@ -189,6 +246,10 @@ function ReviewCard({ review, onGeneratePlan }: { review: EvidenceReviewResult; 
   return (
     <MotionCard className="border-med-mint/25">
       <Badge tone="mint">Evidence Review</Badge>
+      <div className="mt-3 flex flex-wrap gap-2">
+        <Badge tone="neutral">Deterministic Analysis</Badge>
+        <Badge tone="amber">Human Review Required</Badge>
+      </div>
       <div className="mt-5 overflow-hidden rounded-lg border border-white/10 bg-white/[0.035]">
         {rows.map(([label, value]) => (
           <div key={label} className="flex items-center justify-between gap-4 border-b border-white/10 p-3 last:border-b-0">
@@ -205,6 +266,7 @@ function ReviewCard({ review, onGeneratePlan }: { review: EvidenceReviewResult; 
       >
         Generate Action Plan
       </button>
+      <FlowStrip steps={["Evidence Review", "Planner", "Action Plan"]} tone="blue" />
     </MotionCard>
   );
 }
@@ -233,6 +295,12 @@ function ActionPlan({ tasks }: { tasks: ActionPlanTask[] }) {
           </MotionCard>
         ))}
       </div>
+      <Link
+        href="/evidence/history"
+        className="mt-6 inline-flex min-h-11 items-center rounded-lg bg-med-mint px-5 text-sm font-black text-night"
+      >
+        View Evidence History
+      </Link>
     </section>
   );
 }

@@ -57,6 +57,9 @@ export default function EvidencePage() {
           <Link href="/research" className="mt-5 inline-flex rounded-lg bg-med-mint px-4 py-2 text-sm font-black text-night">
             Open Research Hub
           </Link>
+          <Link href="/evidence/analyze" className="ml-3 mt-5 inline-flex rounded-lg border border-med-blue/35 bg-med-blue/10 px-4 py-2 text-sm font-black text-med-blue">
+            Analyze Evidence Artifact
+          </Link>
         </MotionCard>
       </div>
     </ProductPageShell>

@@ -53,6 +53,7 @@ Key endpoints:
 - `GET /api/evidence-reviews/{review_id}`
 - `POST /api/evidence-reviews/{review_id}/action-plan`
 - `GET /api/action-plans/{review_id}`
+- `GET /api/evidence-history`
 
 ## Verify Live Evidence Flow
 
@@ -71,6 +72,7 @@ This script exercises the FastAPI route handlers through ASGI and persists recor
 4. Fetch persisted artifact.
 5. Fetch persisted evidence review.
 6. Generate and fetch persisted action plan.
+7. Fetch persisted evidence history.
 
 ## Start Frontend
 

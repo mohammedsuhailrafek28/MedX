@@ -3,6 +3,7 @@ import { Badge } from "@/components/Badge";
 import { HospitalNetworkMap } from "@/components/HospitalNetworkMap";
 import { MotionCard } from "@/components/MotionCard";
 import { ProductPageShell } from "@/components/ProductPageShell";
+import { QuickDemoPanel } from "@/components/QuickDemoPanel";
 import { loadFedMedEvidence } from "@/lib/fedmed-artifacts";
 import {
   buildMissionControlSummary,
@@ -46,6 +47,14 @@ export default function MissionControlPage() {
     ["Institution drift signals", String(summary.driftSignalsDetected)],
     ["Recent warnings", "Review recommended"]
   ];
+  const systemHealth = [
+    ["System Health", "Demo ready"],
+    ["Evidence Activity", evidence.executiveSummary.benchmarkCompletion],
+    ["Recent Reviews", "PostgreSQL history available"],
+    ["Action Plans Generated", "Deterministic"],
+    ["Artifacts Processed", "Upload or sample artifact"],
+    ["Workspace Status", "Apollo demo active"]
+  ];
 
   return (
     <ProductPageShell>
@@ -67,14 +76,18 @@ export default function MissionControlPage() {
             <Badge tone="neutral">Simulated product data</Badge>
           </div>
         </div>
-        <MotionCard className="border-med-mint/25">
-          <p className="eyebrow">Operating Status</p>
-          <p className="mt-4 text-5xl font-black text-white">Research-ready</p>
-          <p className="mt-4 text-sm leading-6 text-white/68">
-            Demo product data only. The operating layer is designed to show readiness, risk, and evidence before
-            claims are made.
-          </p>
-        </MotionCard>
+        <QuickDemoPanel />
+      </section>
+
+      <section className="mt-10 overflow-hidden rounded-lg border border-med-mint/20 bg-med-mint/10">
+        <div className="grid divide-y divide-white/10 md:grid-cols-2 md:divide-x md:divide-y-0 xl:grid-cols-6">
+          {systemHealth.map(([label, value]) => (
+            <div key={label} className="p-5">
+              <p className="text-sm text-white/55">{label}</p>
+              <p className="mt-3 text-2xl font-black text-white">{value}</p>
+            </div>
+          ))}
+        </div>
       </section>
 
       <section className="mt-14 grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
@@ -251,9 +264,12 @@ export default function MissionControlPage() {
                 not estimate missing evidence.
               </p>
             </div>
-            <Link href="/dashboard/artifacts" className="text-sm font-black text-med-mint">
-              Open Artifact Explorer
-            </Link>
+          <Link href="/dashboard/artifacts" className="text-sm font-black text-med-mint">
+            Open Artifact Explorer
+          </Link>
+          <Link href="/evidence/history" className="text-sm font-black text-med-blue">
+            View Evidence History
+          </Link>
           </div>
           <div className="mt-6 overflow-hidden rounded-lg border border-white/10 bg-white/[0.035]">
             {importStatus.map(([label, value]) => (

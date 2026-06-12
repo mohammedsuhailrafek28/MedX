@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { Badge } from "@/components/Badge";
+import { FlowStrip } from "@/components/FlowStrip";
 import type { RegistryModel } from "@/lib/product-platform";
 
 type GovernanceReviewProps = {
@@ -111,6 +112,7 @@ export function GovernanceReview({ model }: GovernanceReviewProps) {
           <div className="flex flex-wrap gap-2">
             <Badge tone="mint">Autonomous Governance Review</Badge>
             <Badge tone="neutral">Deterministic MVP workflow</Badge>
+            <Badge tone="amber">Human Review Required</Badge>
           </div>
           <h2 className="mt-4 text-3xl font-black text-white">Generate a structured governance recommendation.</h2>
           <p className="mt-3 max-w-3xl text-sm leading-6 text-white/68">
@@ -120,6 +122,7 @@ export function GovernanceReview({ model }: GovernanceReviewProps) {
         </div>
 
         <div className="rounded-lg border border-white/10 bg-night/45 p-4">
+          <FlowStrip steps={["Model Metadata", "Governance Review", "Recommendation"]} />
           <button
             type="button"
             onClick={() => {
@@ -127,7 +130,7 @@ export function GovernanceReview({ model }: GovernanceReviewProps) {
               setIsComplete(false);
             }}
             disabled={isGenerating}
-            className="inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-lg bg-med-mint px-5 text-sm font-black text-night transition hover:bg-med-mint/90 disabled:cursor-wait disabled:opacity-80 sm:w-auto"
+            className="mt-4 inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-lg bg-med-mint px-5 text-sm font-black text-night transition hover:bg-med-mint/90 disabled:cursor-wait disabled:opacity-80 sm:w-auto"
           >
             <ShieldBrainIcon />
             {isGenerating ? "Generating Governance Review" : "Generate Governance Review"}
@@ -333,6 +336,9 @@ function ActionPlanner({
       <div className="grid gap-5 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
         <div>
           <Badge tone="blue">Autonomous Action Planner</Badge>
+          <div className="mt-3">
+            <FlowStrip steps={["Review", "Planner", "Action Plan"]} tone="blue" />
+          </div>
           <h3 className="mt-4 text-3xl font-black text-white">Convert governance findings into next actions.</h3>
           <p className="mt-3 max-w-3xl text-sm leading-6 text-white/66">
             The planner uses the completed governance review and current model metadata to create a deterministic

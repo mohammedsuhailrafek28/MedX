@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from backend.app.main import health  # noqa: E402
+from backend.app.main import app, health  # noqa: E402
 from backend.app.services.action_planner import generate_action_plan  # noqa: E402
 from backend.app.services.artifact_parser import parse_artifact_text  # noqa: E402
 from backend.app.services.evidence_analyzer import analyze_evidence  # noqa: E402
@@ -40,6 +40,12 @@ async def test_health_endpoint_imports_without_database_connection():
     response = await health()
 
     assert response["status"] == "ok"
+
+
+def test_evidence_history_endpoint_is_registered():
+    paths = {route.path for route in app.routes}
+
+    assert "/api/evidence-history" in paths
 
 
 @pytest.mark.asyncio
