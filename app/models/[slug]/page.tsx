@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Badge } from "@/components/Badge";
 import { GovernanceReview } from "@/components/GovernanceReview";
+import { LiveModelDetailPanel } from "@/components/LiveModelDetailPanel";
 import { MotionCard } from "@/components/MotionCard";
 import { ProductPageShell } from "@/components/ProductPageShell";
 import { getModel, models, type ModelHealth } from "@/lib/product-platform";
@@ -52,6 +53,8 @@ export default async function ModelDetailPage({ params }: { params: Promise<{ sl
           </div>
         </MotionCard>
       </section>
+
+      <LiveModelDetailPanel slug={model.slug} fallbackModel={model} />
 
       <section className="mt-14">
         <p className="eyebrow">Readiness summary</p>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Badge } from "@/components/Badge";
 import { HospitalNetworkMap } from "@/components/HospitalNetworkMap";
+import { LiveMissionControlPanel } from "@/components/LiveMissionControlPanel";
 import { MotionCard } from "@/components/MotionCard";
 import { ProductPageShell } from "@/components/ProductPageShell";
 import { QuickDemoPanel } from "@/components/QuickDemoPanel";
@@ -89,6 +90,8 @@ export default function MissionControlPage() {
           ))}
         </div>
       </section>
+
+      <LiveMissionControlPanel />
 
       <section className="mt-14 grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
         <MotionCard>
@@ -269,6 +272,9 @@ export default function MissionControlPage() {
           </Link>
           <Link href="/evidence/history" className="text-sm font-black text-med-blue">
             View Evidence History
+          </Link>
+          <Link href="/audit" className="text-sm font-black text-med-mint">
+            Open Audit Trail
           </Link>
           </div>
           <div className="mt-6 overflow-hidden rounded-lg border border-white/10 bg-white/[0.035]">

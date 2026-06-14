@@ -1,6 +1,7 @@
 import { Badge } from "@/components/Badge";
 import { EvidenceHistoryClient } from "@/components/EvidenceHistoryClient";
 import { ProductPageShell } from "@/components/ProductPageShell";
+import Link from "next/link";
 
 export default function EvidenceHistoryPage() {
   return (
@@ -19,6 +20,12 @@ export default function EvidenceHistoryPage() {
         <Badge tone="amber">Research Only</Badge>
         <Badge tone="rose">Not Clinical Validation</Badge>
       </div>
+      <Link
+        href="/audit"
+        className="mt-6 inline-flex min-h-11 items-center rounded-lg border border-med-mint/35 bg-med-mint/10 px-5 text-sm font-black text-med-mint"
+      >
+        Open Audit Trail
+      </Link>
       <EvidenceHistoryClient />
     </ProductPageShell>
   );

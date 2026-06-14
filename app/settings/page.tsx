@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Badge } from "@/components/Badge";
 import { MotionCard } from "@/components/MotionCard";
 import { ProductPageShell } from "@/components/ProductPageShell";
@@ -58,6 +59,12 @@ export default function PlatformSettingsPage() {
             These controls communicate the intended operating model. They are not active production configuration,
             authentication, compliance certification, or clinical deployment controls.
           </p>
+          <Link
+            href="/audit"
+            className="mt-5 inline-flex min-h-11 items-center rounded-lg border border-med-mint/35 bg-med-mint/10 px-5 text-sm font-black text-med-mint"
+          >
+            Open Audit Trail
+          </Link>
         </MotionCard>
       </section>
 

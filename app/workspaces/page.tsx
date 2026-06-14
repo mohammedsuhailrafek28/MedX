@@ -1,6 +1,5 @@
-import Link from "next/link";
 import { Badge } from "@/components/Badge";
-import { MotionCard } from "@/components/MotionCard";
+import { LiveWorkspacesClient } from "@/components/LiveWorkspacesClient";
 import { ProductPageShell } from "@/components/ProductPageShell";
 import { hospitalAdminFlow, workspaces } from "@/lib/product-platform";
 
@@ -29,43 +28,7 @@ export default function WorkspacesPage() {
           </div>
         </div>
       </section>
-      <div className="mt-10 grid gap-5 lg:grid-cols-2">
-        {workspaces.map((workspace) => (
-          <MotionCard key={workspace.name}>
-            <div className="flex flex-wrap gap-2">
-              <Badge tone={workspace.status === "Healthy" ? "mint" : workspace.status === "Experimental" ? "amber" : "blue"}>
-                {workspace.status}
-              </Badge>
-              <Badge>{workspace.privacyStatus}</Badge>
-            </div>
-            <h2 className="mt-4 text-2xl font-black">{workspace.name}</h2>
-            <p className="mt-3 leading-7 text-white/68">{workspace.description}</p>
-            <div className="mt-5 overflow-hidden rounded-lg border border-white/10 bg-white/[0.035]">
-              <WorkspaceRow label="Members" value={String(workspace.members.length)} />
-              <WorkspaceRow label="Models" value={String(workspace.models.length)} />
-              <WorkspaceRow label="Collaborations" value={String(workspace.collaborations.length)} />
-              <WorkspaceRow label="Evidence Reports" value={String(workspace.evidenceReports)} />
-              <WorkspaceRow label="Timeline" value="Active" />
-              <WorkspaceRow label="Readiness" value={workspace.readiness} />
-            </div>
-            <Link
-              href={`/workspaces/${workspace.slug}`}
-              className="mt-6 inline-flex rounded-lg bg-med-mint px-4 py-2 text-sm font-black text-night"
-            >
-              Open workspace
-            </Link>
-          </MotionCard>
-        ))}
-      </div>
+      <LiveWorkspacesClient fallbackWorkspaces={workspaces} />
     </ProductPageShell>
-  );
-}
-
-function WorkspaceRow({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="flex items-center justify-between gap-4 border-b border-white/10 px-4 py-3 last:border-b-0">
-      <span className="text-sm text-white/50">{label}</span>
-      <span className="text-right text-sm font-black text-white">{value}</span>
-    </div>
   );
 }

@@ -10,6 +10,8 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from backend.app.main import app, health  # noqa: E402
+from backend.app.schemas.healthcare_model import HealthcareModelCreate  # noqa: E402
+from backend.app.schemas.workspace import WorkspaceCreate  # noqa: E402
 from backend.app.services.action_planner import generate_action_plan  # noqa: E402
 from backend.app.services.artifact_parser import parse_artifact_text  # noqa: E402
 from backend.app.services.evidence_analyzer import analyze_evidence  # noqa: E402
@@ -46,6 +48,46 @@ def test_evidence_history_endpoint_is_registered():
     paths = {route.path for route in app.routes}
 
     assert "/api/evidence-history" in paths
+
+
+def test_platform_persistence_endpoints_are_registered():
+    paths = {route.path for route in app.routes}
+
+    assert "/api/workspaces" in paths
+    assert "/api/workspaces/{slug}" in paths
+    assert "/api/models" in paths
+    assert "/api/models/{slug}" in paths
+    assert "/api/audit-events" in paths
+    assert "/api/mission-control/live-summary" in paths
+
+
+def test_demo_create_workspace_schema_defaults_are_safe():
+    workspace = WorkspaceCreate(
+        slug="demo-workspace",
+        name="Demo Workspace",
+        description="Demo-only workspace for evidence review.",
+    )
+
+    assert workspace.status == "Active"
+    assert workspace.organization_type == "Hospital Network"
+    assert workspace.privacy_status == "Patient data remains local"
+    assert workspace.evidence_count == 0
+    assert workspace.model_count == 0
+
+
+def test_demo_create_model_schema_defaults_are_safe():
+    model = HealthcareModelCreate(
+        slug="demo-model",
+        name="Demo Model",
+        version="v1",
+        modality="Chest X-Ray",
+    )
+
+    assert model.workspace_slug == "apollo"
+    assert model.collaboration_type == "Multi Institution"
+    assert model.status == "Experimental"
+    assert model.evidence_status == "Pending"
+    assert model.confidence == 72
 
 
 @pytest.mark.asyncio

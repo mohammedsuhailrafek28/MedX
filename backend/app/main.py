@@ -12,11 +12,16 @@ from backend.app.db import get_session
 from backend.app.repositories.action_plan_repository import ActionPlanRepository
 from backend.app.repositories.artifact_repository import ArtifactRepository
 from backend.app.repositories.history_repository import EvidenceHistoryRepository
+from backend.app.repositories.platform_repository import PlatformRepository
 from backend.app.repositories.review_repository import EvidenceReviewRepository
 from backend.app.schemas.action_plan import ActionPlanRead
 from backend.app.schemas.artifact import ArtifactRead
+from backend.app.schemas.audit import AuditEventRead
 from backend.app.schemas.evidence_history import EvidenceHistoryItem
 from backend.app.schemas.evidence_review import EvidenceReviewRead
+from backend.app.schemas.healthcare_model import HealthcareModelCreate, HealthcareModelRead
+from backend.app.schemas.summary import MissionControlLiveSummary
+from backend.app.schemas.workspace import WorkspaceCreate, WorkspaceRead
 from backend.app.services.action_planner import generate_action_plan
 from backend.app.services.artifact_parser import parse_artifact_text
 from backend.app.services.evidence_analyzer import EvidenceReviewDecision, analyze_evidence
@@ -46,6 +51,13 @@ async def upload_artifact(file: UploadFile, session: AsyncSession = Depends(get_
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
     artifact = await ArtifactRepository(session).create(source="upload", status="uploaded", **stored)
+    await PlatformRepository(session).create_audit(
+        event_type="artifact_uploaded",
+        entity_type="artifact",
+        entity_id=artifact.id,
+        title="Artifact uploaded",
+        description=f"{artifact.filename} was uploaded for deterministic evidence analysis.",
+    )
     return artifact
 
 
@@ -74,6 +86,20 @@ async def analyze_artifact(artifact_id: int, session: AsyncSession = Depends(get
     decision = analyze_evidence(signals)
     review = await EvidenceReviewRepository(session).create(artifact_id=artifact.id, **decision.to_dict())
     await artifact_repo.update_status(artifact, "analyzed")
+    await PlatformRepository(session).create_audit(
+        event_type="artifact_analyzed",
+        entity_type="artifact",
+        entity_id=artifact.id,
+        title="Artifact analyzed",
+        description=f"{artifact.filename} was parsed into a deterministic evidence review.",
+    )
+    await PlatformRepository(session).create_audit(
+        event_type="evidence_review_generated",
+        entity_type="evidence_review",
+        entity_id=review.id,
+        title="Evidence review generated",
+        description=f"Evidence strength: {review.evidence_strength}; readiness: {review.deployment_readiness}.",
+    )
     return review
 
 
@@ -102,7 +128,15 @@ async def create_action_plan(review_id: int, session: AsyncSession = Depends(get
         confidence=review.confidence,
     )
     rows = [task.to_dict() | {"review_id": review.id} for task in generate_action_plan(decision)]
-    return await ActionPlanRepository(session).create_many(rows)
+    plans = await ActionPlanRepository(session).create_many(rows)
+    await PlatformRepository(session).create_audit(
+        event_type="action_plan_generated",
+        entity_type="evidence_review",
+        entity_id=review.id,
+        title="Action plan generated",
+        description=f"{len(plans)} deterministic action items were generated.",
+    )
+    return plans
 
 
 @app.get("/api/action-plans/{review_id}", response_model=list[ActionPlanRead])
@@ -113,3 +147,51 @@ async def list_action_plans(review_id: int, session: AsyncSession = Depends(get_
 @app.get("/api/evidence-history", response_model=list[EvidenceHistoryItem])
 async def list_evidence_history(session: AsyncSession = Depends(get_session)):
     return await EvidenceHistoryRepository(session).list()
+
+
+@app.get("/api/workspaces", response_model=list[WorkspaceRead])
+async def list_workspaces(session: AsyncSession = Depends(get_session)):
+    return await PlatformRepository(session).list_workspaces()
+
+
+@app.get("/api/workspaces/{slug}", response_model=WorkspaceRead)
+async def get_workspace(slug: str, session: AsyncSession = Depends(get_session)):
+    workspace = await PlatformRepository(session).get_workspace(slug)
+    if workspace is None:
+        raise HTTPException(status_code=404, detail="Workspace not found")
+    return workspace
+
+
+@app.post("/api/workspaces", response_model=WorkspaceRead)
+async def create_workspace(payload: WorkspaceCreate, session: AsyncSession = Depends(get_session)):
+    return await PlatformRepository(session).create_workspace(**payload.model_dump())
+
+
+@app.get("/api/models", response_model=list[HealthcareModelRead])
+async def list_models(session: AsyncSession = Depends(get_session)):
+    return await PlatformRepository(session).list_models()
+
+
+@app.get("/api/models/{slug}", response_model=HealthcareModelRead)
+async def get_model(slug: str, session: AsyncSession = Depends(get_session)):
+    model = await PlatformRepository(session).get_model(slug)
+    if model is None:
+        raise HTTPException(status_code=404, detail="Model not found")
+    return model
+
+
+@app.post("/api/models", response_model=HealthcareModelRead)
+async def create_model(payload: HealthcareModelCreate, session: AsyncSession = Depends(get_session)):
+    data = payload.model_dump()
+    workspace_slug = data.pop("workspace_slug")
+    return await PlatformRepository(session).create_model(workspace_slug=workspace_slug, **data)
+
+
+@app.get("/api/audit-events", response_model=list[AuditEventRead])
+async def list_audit_events(session: AsyncSession = Depends(get_session)):
+    return await PlatformRepository(session).list_audit()
+
+
+@app.get("/api/mission-control/live-summary", response_model=MissionControlLiveSummary)
+async def mission_control_live_summary(session: AsyncSession = Depends(get_session)):
+    return await PlatformRepository(session).live_summary()
