@@ -1,8 +1,10 @@
 import asyncio
+import os
 import sys
 
 from fastapi import Depends, FastAPI, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 if sys.platform.startswith("win"):
@@ -29,9 +31,17 @@ from backend.app.services.storage import StorageValidationError, read_text_artif
 
 app = FastAPI(title="MedX Evidence Platform API")
 
+
+def allowed_origins() -> list[str]:
+    origins = ["http://localhost:3000", "http://localhost:3001"]
+    frontend_origin = os.getenv("FRONTEND_ORIGIN")
+    if frontend_origin:
+        origins.append(frontend_origin.rstrip("/"))
+    return origins
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://localhost:3001"],
+    allow_origins=allowed_origins(),
     allow_credentials=True,
     allow_methods=["GET", "POST"],
     allow_headers=["*"],
@@ -39,8 +49,22 @@ app.add_middleware(
 
 
 @app.get("/health")
-async def health() -> dict[str, str]:
-    return {"status": "ok", "service": "medx-evidence-platform"}
+async def health(session: AsyncSession = Depends(get_session)) -> dict[str, str]:
+    database = "unreachable"
+    migration_revision = "unknown"
+    try:
+        await session.execute(text("SELECT 1"))
+        database = "reachable"
+        result = await session.execute(text("SELECT version_num FROM alembic_version LIMIT 1"))
+        migration_revision = result.scalar_one_or_none() or "unavailable"
+    except Exception:
+        database = "unreachable"
+    return {
+        "status": "ok",
+        "service": "medx-evidence-platform",
+        "database": database,
+        "migration_revision": migration_revision,
+    }
 
 
 @app.post("/api/artifacts/upload", response_model=ArtifactRead)
@@ -81,7 +105,7 @@ async def analyze_artifact(artifact_id: int, session: AsyncSession = Depends(get
     if artifact is None:
         raise HTTPException(status_code=404, detail="Artifact not found")
 
-    content = read_text_artifact(artifact.file_path)
+    content = artifact.content_text or read_text_artifact(artifact.file_path)
     signals = parse_artifact_text(content, artifact.filename)
     decision = analyze_evidence(signals)
     review = await EvidenceReviewRepository(session).create(artifact_id=artifact.id, **decision.to_dict())

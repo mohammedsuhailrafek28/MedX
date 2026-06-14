@@ -1,4 +1,5 @@
 import hashlib
+import os
 from pathlib import Path
 from uuid import uuid4
 
@@ -26,20 +27,26 @@ async def store_upload(file: UploadFile) -> dict[str, str]:
     if len(content) > MAX_UPLOAD_BYTES:
         raise StorageValidationError("Artifact is too large.")
 
-    content.decode("utf-8")
-    UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+    content_text = content.decode("utf-8")
     content_hash = hashlib.sha256(content).hexdigest()
     stored_name = f"{uuid4().hex}{suffix}"
     file_path = UPLOAD_DIR / stored_name
-    file_path.write_bytes(content)
+    if should_write_upload_files():
+        UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+        file_path.write_bytes(content)
 
     return {
         "filename": filename,
         "artifact_type": suffix.removeprefix("."),
         "file_path": str(file_path),
+        "content_text": content_text,
         "content_hash": content_hash,
     }
 
 
 def read_text_artifact(path: str) -> str:
     return Path(path).read_text(encoding="utf-8")
+
+
+def should_write_upload_files() -> bool:
+    return os.getenv("MEDX_WRITE_UPLOAD_FILES", "true").lower() not in {"0", "false", "no"}

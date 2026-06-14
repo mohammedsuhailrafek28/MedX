@@ -98,6 +98,7 @@ async def test_upload_markdown_storage_accepts_supported_text_file():
 
     assert stored["filename"] == "report.md"
     assert stored["artifact_type"] == "md"
+    assert stored["content_text"] == SAMPLE_ARTIFACT
     assert Path(stored["file_path"]).exists()
     assert len(stored["content_hash"]) == 64
 
