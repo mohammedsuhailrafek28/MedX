@@ -5,7 +5,7 @@ from alembic import context
 from sqlalchemy import engine_from_config, pool
 
 from backend.app.db import Base
-from backend.app.db import normalize_database_url
+from backend.app.db import normalize_migration_database_url
 from backend.app import models  # noqa: F401
 
 config = context.config
@@ -16,7 +16,8 @@ target_metadata = Base.metadata
 
 
 def get_url() -> str:
-    return normalize_database_url(os.getenv("DATABASE_URL", "postgresql+psycopg://postgres:password@localhost:5432/medx"))
+    configured = os.getenv("ALEMBIC_DATABASE_URL") or os.getenv("DATABASE_URL")
+    return normalize_migration_database_url(configured or "postgresql+psycopg://postgres:password@localhost:5432/medx")
 
 
 def run_migrations_offline() -> None:

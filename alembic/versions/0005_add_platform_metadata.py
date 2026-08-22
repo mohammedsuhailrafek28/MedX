@@ -16,18 +16,21 @@ depends_on = None
 
 
 def upgrade() -> None:
-    op.add_column(
-        "workspaces",
-        sa.Column("organization_type", sa.String(length=80), nullable=False, server_default="Hospital Network"),
-    )
-    op.add_column(
-        "healthcare_models",
-        sa.Column("collaboration_type", sa.String(length=80), nullable=False, server_default="Multi Institution"),
-    )
-    op.alter_column("workspaces", "organization_type", server_default=None)
-    op.alter_column("healthcare_models", "collaboration_type", server_default=None)
+    with op.batch_alter_table("workspaces") as batch_op:
+        batch_op.add_column(
+            sa.Column("organization_type", sa.String(length=80), nullable=False, server_default="Hospital Network")
+        )
+        batch_op.alter_column("organization_type", server_default=None)
+
+    with op.batch_alter_table("healthcare_models") as batch_op:
+        batch_op.add_column(
+            sa.Column("collaboration_type", sa.String(length=80), nullable=False, server_default="Multi Institution")
+        )
+        batch_op.alter_column("collaboration_type", server_default=None)
 
 
 def downgrade() -> None:
-    op.drop_column("healthcare_models", "collaboration_type")
-    op.drop_column("workspaces", "organization_type")
+    with op.batch_alter_table("healthcare_models") as batch_op:
+        batch_op.drop_column("collaboration_type")
+    with op.batch_alter_table("workspaces") as batch_op:
+        batch_op.drop_column("organization_type")

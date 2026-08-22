@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Badge } from "@/components/Badge";
 import { MotionCard } from "@/components/MotionCard";
+import { MEDX_API_BASE } from "@/lib/platform-api";
 
 type EvidenceHistoryItem = {
   artifact_id: number;
@@ -29,8 +30,6 @@ type ActionPlanItem = {
   expected_outcome: string;
 };
 
-const apiBase = process.env.NEXT_PUBLIC_MEDX_API_URL ?? "http://127.0.0.1:8000";
-
 export function EvidenceHistoryClient() {
   const [items, setItems] = useState<EvidenceHistoryItem[]>([]);
   const [query, setQuery] = useState("");
@@ -42,7 +41,7 @@ export function EvidenceHistoryClient() {
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 3500);
 
-    fetch(`${apiBase}/api/evidence-history`, { signal: controller.signal })
+    fetch(`${MEDX_API_BASE}/api/evidence-history`, { signal: controller.signal })
       .then((response) => {
         if (!response.ok) throw new Error("History unavailable");
         return response.json() as Promise<EvidenceHistoryItem[]>;
@@ -73,7 +72,7 @@ export function EvidenceHistoryClient() {
 
   async function openActionPlan(reviewId: number) {
     if (actionPlans[reviewId]) return;
-    const response = await fetch(`${apiBase}/api/action-plans/${reviewId}`);
+    const response = await fetch(`${MEDX_API_BASE}/api/action-plans/${reviewId}`);
     if (!response.ok) return;
     const plan = (await response.json()) as ActionPlanItem[];
     setActionPlans((current) => ({ ...current, [reviewId]: plan }));

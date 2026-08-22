@@ -16,9 +16,11 @@ depends_on = None
 
 
 def upgrade() -> None:
-    op.add_column("artifacts", sa.Column("content_text", sa.Text(), nullable=False, server_default=""))
-    op.alter_column("artifacts", "content_text", server_default=None)
+    with op.batch_alter_table("artifacts") as batch_op:
+        batch_op.add_column(sa.Column("content_text", sa.Text(), nullable=False, server_default=""))
+        batch_op.alter_column("content_text", server_default=None)
 
 
 def downgrade() -> None:
-    op.drop_column("artifacts", "content_text")
+    with op.batch_alter_table("artifacts") as batch_op:
+        batch_op.drop_column("content_text")

@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useReducedMotionSafe } from "@/lib/motion";
 
 export function MotionSection({
   children,
@@ -9,11 +10,12 @@ export function MotionSection({
   children: React.ReactNode;
   className?: string;
 }) {
+  const reduced = useReducedMotionSafe();
   return (
     <motion.section
-      initial={{ opacity: 0, y: 16 }}
+      initial={reduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.45, ease: "easeOut" }}
+      transition={{ duration: reduced ? 0 : 0.45, ease: "easeOut" }}
       className={className}
     >
       {children}

@@ -11,6 +11,9 @@ if sys.platform.startswith("win"):
     asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
 
 from backend.app.db import get_session
+from backend.app.api.clinical import router as clinical_router
+from backend.app.api.federation import router as federation_router
+from backend.app.api.sentinel import router as sentinel_router
 from backend.app.repositories.action_plan_repository import ActionPlanRepository
 from backend.app.repositories.artifact_repository import ArtifactRepository
 from backend.app.repositories.history_repository import EvidenceHistoryRepository
@@ -30,10 +33,18 @@ from backend.app.services.evidence_analyzer import EvidenceReviewDecision, analy
 from backend.app.services.storage import StorageValidationError, read_text_artifact, store_upload
 
 app = FastAPI(title="MedX Evidence Platform API")
+app.include_router(clinical_router)
+app.include_router(federation_router)
+app.include_router(sentinel_router)
 
 
 def allowed_origins() -> list[str]:
-    origins = ["http://localhost:3000", "http://localhost:3001"]
+    origins = [
+        "http://localhost:3000",
+        "http://localhost:3001",
+        "http://127.0.0.1:3000",
+        "http://127.0.0.1:3001",
+    ]
     frontend_origin = os.getenv("FRONTEND_ORIGIN")
     if frontend_origin:
         origins.append(frontend_origin.rstrip("/"))
@@ -42,8 +53,9 @@ def allowed_origins() -> list[str]:
 app.add_middleware(
     CORSMiddleware,
     allow_origins=allowed_origins(),
+    allow_origin_regex=r"^https?://(localhost|127\.0\.0\.1)(:\d+)?$",
     allow_credentials=True,
-    allow_methods=["GET", "POST"],
+    allow_methods=["GET", "POST", "PATCH"],
     allow_headers=["*"],
 )
 

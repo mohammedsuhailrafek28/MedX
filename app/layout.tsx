@@ -1,16 +1,25 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Geist, JetBrains_Mono } from "next/font/google";
+import { PrototypeDisclaimer } from "@/components/clinical/PrototypeDisclaimer";
 import "./globals.css";
 
-const inter = Inter({
+const geistSans = Geist({
   subsets: ["latin"],
-  variable: "--font-inter"
+  variable: "--font-geist-sans",
+  display: "swap",
+  adjustFontFallback: true
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains-mono",
+  display: "swap"
 });
 
 export const metadata: Metadata = {
-  title: "MedX | Privacy-Preserving Healthcare AI Platform",
+  title: "MedX | Guided Medication Safety Network",
   description:
-    "MedX is a product platform foundation around the FedMed research-grade federated healthcare AI engine."
+    "A judge-ready prototype journey showing medication safety review, pharmacist intervention, private learning, and Sentinel protection."
 };
 
 export default function RootLayout({
@@ -19,8 +28,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${inter.variable} font-sans antialiased`}>{children}</body>
+    <html lang="en" data-scroll-behavior="smooth">
+      <body className={`${geistSans.variable} ${jetbrainsMono.variable} font-sans antialiased`}>
+        <PrototypeDisclaimer />
+        {children}
+      </body>
     </html>
   );
 }

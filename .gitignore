@@ -3,6 +3,7 @@
 .env
 .env.*
 !.env.example
+.env.local
 
 __pycache__/
 *.py[cod]
@@ -18,11 +19,27 @@ env/
 dist/
 build/
 *.egg-info/
+coverage/
+*.log
 
 node_modules/
 .next/
-coverage/
+playwright-report/
+test-results/
+.playwright/
+.medx-runtime/
+.tmp-audit/
+.tmp-audit-rel/
+artifacts/e2e-screenshots/
+artifacts/federation/
+artifacts/
+backend/app/data/uploads/*.md
+tsconfig.tsbuildinfo
+*.sqlite
+*.sqlite3
+*.db
 
 .DS_Store
 .idea/
 .vscode/
+.superdesign

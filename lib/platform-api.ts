@@ -1,7 +1,8 @@
+import { resolveMedxApiBase } from "@/lib/api-base";
 import type { RegistryModel, Workspace, WorkspaceStatus } from "@/lib/product-platform";
 import { models as fallbackModels, workspaces as fallbackWorkspaces } from "@/lib/product-platform";
 
-export const MEDX_API_BASE = process.env.NEXT_PUBLIC_MEDX_API_URL ?? "http://127.0.0.1:8000";
+export const MEDX_API_BASE = resolveMedxApiBase();
 
 export type DataStatus = "Live backend" | "Local fallback";
 

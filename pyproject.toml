@@ -8,12 +8,17 @@ version = "0.1.0"
 description = "Product foundation for a privacy-preserving healthcare AI operating system."
 requires-python = ">=3.11"
 dependencies = [
+  "aiosqlite>=0.20",
   "alembic>=1.13",
   "fastapi>=0.115",
+  "flwr==1.8.0",
+  "numpy<2",
   "pydantic>=2",
   "psycopg>=3.2",
+  "pytest-asyncio>=0.24",
   "python-multipart>=0.0.9",
   "sqlalchemy>=2.0",
+  "torch>=2.0",
   "uvicorn>=0.30"
 ]
 

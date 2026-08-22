@@ -13,6 +13,7 @@ import {
   type EvidenceReviewResult,
   type ParsedEvidenceSignals
 } from "@/lib/evidence-processing";
+import { MEDX_API_BASE } from "@/lib/platform-api";
 
 export type SampleArtifact = {
   filename: string;
@@ -30,8 +31,6 @@ type AnalysisState = {
   liveReviewId?: number;
   persistenceStatus?: "idle" | "persisting" | "persisted" | "unavailable";
 };
-
-const apiBase = process.env.NEXT_PUBLIC_MEDX_API_URL ?? "http://127.0.0.1:8000";
 
 export function EvidenceAnalyzerClient({ samples }: { samples: SampleArtifact[] }) {
   const [selectedSample, setSelectedSample] = useState(samples[0]?.filename ?? "");
@@ -81,10 +80,10 @@ export function EvidenceAnalyzerClient({ samples }: { samples: SampleArtifact[] 
       setProcessingStage("Persisting review...");
       const form = new FormData();
       form.append("file", new File([analysis.content], analysis.filename, { type: "text/plain" }));
-      const uploadResponse = await fetch(`${apiBase}/api/artifacts/upload`, { method: "POST", body: form });
+      const uploadResponse = await fetch(`${MEDX_API_BASE}/api/artifacts/upload`, { method: "POST", body: form });
       if (!uploadResponse.ok) throw new Error("Upload failed");
       const artifact = (await uploadResponse.json()) as { id: number };
-      const reviewResponse = await fetch(`${apiBase}/api/artifacts/${artifact.id}/analyze`, { method: "POST" });
+      const reviewResponse = await fetch(`${MEDX_API_BASE}/api/artifacts/${artifact.id}/analyze`, { method: "POST" });
       if (!reviewResponse.ok) throw new Error("Analysis failed");
       const persistedReview = (await reviewResponse.json()) as { id: number };
       setAnalysis((current) =>
@@ -114,7 +113,7 @@ export function EvidenceAnalyzerClient({ samples }: { samples: SampleArtifact[] 
     if (analysis.liveReviewId) {
       try {
         setProcessingStage("Persisting action plan...");
-        await fetch(`${apiBase}/api/evidence-reviews/${analysis.liveReviewId}/action-plan`, { method: "POST" });
+        await fetch(`${MEDX_API_BASE}/api/evidence-reviews/${analysis.liveReviewId}/action-plan`, { method: "POST" });
       } catch {
         setError("Local action plan generated. Backend action-plan persistence is unavailable.");
       } finally {

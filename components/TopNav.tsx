@@ -4,7 +4,9 @@ export const navGroups = [
   {
     label: "Operate",
     items: [
-      { href: "/mission-control", label: "Mission Control", primary: true },
+      { href: "/demo", label: "Start Safety Journey", primary: true },
+      { href: "/federation", label: "Command Center" },
+      { href: "/mission-control", label: "Mission Control" },
       { href: "/workspaces", label: "Workspaces" },
       { href: "/models", label: "Models" }
     ]
@@ -16,6 +18,8 @@ export const navGroups = [
   {
     label: "Trust",
     items: [
+      { href: "/sentinel", label: "Sentinel" },
+      { href: "/agent-trace", label: "Agent Trace" },
       { href: "/privacy-center", label: "Privacy Center" },
       { href: "/claims", label: "Claims" }
     ]
@@ -30,7 +34,11 @@ export const navGroups = [
   },
   {
     label: "Admin",
-    items: [{ href: "/settings", label: "Settings" }]
+    items: [
+      { href: "/doctor", label: "Doctor Workspace" },
+      { href: "/pharmacist", label: "Pharmacist Workspace" },
+      { href: "/settings", label: "Settings" }
+    ]
   }
 ];
 
@@ -38,24 +46,25 @@ export const topNavItems = navGroups.flatMap((group) => group.items);
 
 export function TopNav() {
   return (
-    <nav className="mx-auto flex max-w-7xl flex-col gap-5 px-5 py-6 sm:px-8 xl:flex-row xl:items-start xl:justify-between">
-      <Link href="/" className="flex items-center gap-3 text-lg font-black">
-        <span className="grid h-9 w-9 place-items-center rounded-lg bg-med-mint text-night">M</span>
+    <nav className="sticky top-0 z-40 border-b border-clinical-border/70 bg-clinical-surface/90 backdrop-blur">
+      <div className="mx-auto flex min-h-[66px] max-w-[1400px] flex-col gap-3 px-5 py-3 sm:px-10 lg:px-14 xl:flex-row xl:items-center xl:justify-between">
+      <Link href="/" className="flex items-center gap-3 text-[15px] font-semibold tracking-[-0.015em] text-clinical-ink">
+        <span className="grid h-8 w-8 place-items-center rounded-[10px] border border-clinical-border bg-clinical-frost text-[13px] font-semibold text-clinical-blue">M</span>
         MedX
       </Link>
-      <div className="flex w-full min-w-0 flex-wrap gap-x-4 gap-y-4 text-sm sm:gap-x-6 xl:w-auto">
+      <div className="flex w-full min-w-0 flex-wrap gap-x-5 gap-y-2 text-[13px] xl:w-auto">
         {navGroups.map((group) => (
-          <div key={group.label} className="min-w-0 flex flex-col gap-2">
-            <span className="text-[10px] font-black uppercase tracking-[0.18em] text-white/35">{group.label}</span>
-            <div className="flex flex-wrap gap-2">
+          <div key={group.label} className="min-w-0 flex items-center gap-2">
+            <span className="text-[12px] font-medium text-clinical-muted">{group.label}</span>
+            <div className="flex flex-wrap gap-1">
               {group.items.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
                   className={
                     item.primary
-                      ? "rounded-full border border-med-mint/35 bg-med-mint/10 px-3 py-1.5 font-black text-med-mint transition hover:border-med-mint/70 hover:bg-med-mint/15"
-                      : "rounded-full border border-transparent px-3 py-1.5 font-semibold text-white/60 transition hover:border-white/10 hover:bg-white/5 hover:text-white"
+                      ? "rounded-[11px] border border-clinical-blue bg-clinical-blue px-3 py-1.5 font-semibold text-white transition hover:bg-[#1557C9]"
+                      : "rounded-[10px] border border-transparent px-2.5 py-1.5 font-medium text-clinical-muted transition hover:border-clinical-border hover:bg-clinical-frost hover:text-clinical-ink"
                   }
                 >
                   {item.label}
@@ -64,6 +73,7 @@ export function TopNav() {
             </div>
           </div>
         ))}
+      </div>
       </div>
     </nav>
   );
