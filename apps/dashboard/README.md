@@ -1,18 +1,19 @@
-# MedX Dashboard MVP
+﻿# MedX Demo Dashboards
 
-The dashboard README describes the product surface now implemented as Next.js routes under `app/dashboard`.
+The final submission centers on the guided demo and the clinical/federation command-center surfaces rather than the early generic dashboard MVP.
 
-## Roles
+Primary review routes:
 
-- Admin: organization settings, integration controls, governance queue
-- Hospital: participation workspace, data-boundary status, readiness checklist
-- Researcher: benchmark evidence, model limitations, artifact traceability
+- `/demo` - complete guided judge journey
+- `/doctor` - doctor medication-safety workspace
+- `/pharmacist/queue` - pharmacist review queue
+- `/federation` - Flower federation command center
+- `/sentinel` - Sentinel trust and poisoning-proof view
 
-## Planned Sections
+Current screenshots:
 
-- FedMed Results Viewer
-- Compliance Gap Tracker
-- Research Artifact Explorer
-- Admin, hospital, researcher, and compliance views
+![Doctor dashboard](../../assets/screenshots/doctor-dashboard.png)
 
-This directory does not contain clinical workflow software and does not claim production readiness.
+![Federation command center](../../assets/screenshots/federation-command-center.png)
+
+These dashboards use deterministic prototype data and do not claim production readiness, clinical validation, or regulatory compliance.

@@ -1,9 +1,9 @@
-# MedX Landing MVP
+﻿# MedX Landing Surface
 
-The landing README describes the product narrative now implemented as the Next.js `/` route.
+The `/` route introduces the final hackathon prototype: a guided clinical-safety and federation demo for privacy-preserving hospital AI.
 
-Planned first-viewport message:
+Current screenshot:
 
-MedX is an AI operating system concept for hospitals and researchers that coordinates privacy-preserving model development around FedMed research evidence.
+![Landing page](../../assets/screenshots/landing-page.png)
 
-This is product-positioning structure only. It does not claim production deployment, regulatory compliance, or clinical validation.
+The landing page should send reviewers toward `/demo`, while keeping the prototype boundary clear: MedX is not diagnostic software, not production deployment, and not a regulatory compliance claim.
